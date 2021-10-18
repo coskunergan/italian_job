@@ -1,0 +1,48 @@
+;; Coskun ERGAN 
+;; 8051 Bootloader Script
+;; 21.12.2020
+
+timeout = 1
+
+connect '/C=5 /CFLOWCTRL=none /E /DS /AUTOWINCLOSE=on'
+setspeed 115200
+show -1
+
+send $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA 
+mpause 20
+send $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA 
+mpause 20
+send $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA $AA 
+
+mpause 500
+
+send "BOOT"
+
+send $00  
+send $00  
+send $00  
+send $00  
+
+send $00  
+send $00  
+send $00  
+send $00  
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+send $04  
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;  7   6   5   4   3   2   1   0     Command Bit Number
+;;+---+---+---+---+---+---+---+---+
+;;| x | x | x | x | 1 | 1 | 1 | 1 |
+;;+---+---+---+---+---+---+---+---+
+;;                  |   |   |   |       
+;;                  |   |   |   +--- Burn active  
+;;                  |   |   +------- Check Active  
+;;                  |   +----------- Power On 
+;;                  +--------------- Beeper On 
+                  
+
+mpause 300
+
+closett
+

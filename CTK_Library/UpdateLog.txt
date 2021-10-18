@@ -1,0 +1,44 @@
+/****************************************************/
+BYD_MCU02_BF7615AMXX_V1.0.4
+更新日期：2019-2-25
+1)修void LED_SER_Dis_Num2(uchar num,uchar dis_data)中，“LED_H_Tem &= ~0x00000701;”为“LED_H_Tem &= ~0x00000303;”
+2)更新“Eeprom_Erase_Page()函数”、“Eeprom_Write_Byte()函数”、“Eeprom_Write_NByte()函数”删除擦写时间参数，增加EEP擦写时间初始化(擦除时间2~32ms,写时间固定为40us)在main函数只调一次；
+3)更新“CFG_Check()”函数增加EA关和EA开
+4)更新PWM宏及函数注释描述："占空比"更新为“PWM高电平级数”；修正“PWM0/1/2/3_RANK”宏定义；
+5)IIC中断子函数删除while (SCLEN);判断，退出中断释放SCL:SCLEN_SET; 
+6)更新库存名为“BYD_BF7615AMXX_CTK_Lib_V1_4.lib”、“BYD_BF7615AMXX_TraceMode_Lib_V1_4.lib”,优化变量及语句。
+更新日期：2019-1-07
+1)修正ADC_FLTER宏注释； 
+2)增加初始电流源值手动配置；
+BYD_MCU02_BF7615AMXX_V1.0.3
+更新日期：2019-1-04
+1)修复"加括号(CFG_Rb*10/200)"：CFG_Check函数增加CFG_Rb读取，“BF7615AMXX_API_TK.c”中，手指阈值参数更新为：如函数:“CTK_BF7615AMXX_Get_SNS_Touch(Sns_Count,(FTH[sensor_open[Sns_Count]]*(CFG_Rb*10/200))/10)”;
+BYD_MCU02_BF7615AMXX_V1.0.2
+更新日期：2019-1-03
+1)CFG_Check函数增加CFG_Rb读取，“BF7615AMXX_API_TK.c”中，手指阈值参数更新为：如函数:“CTK_BF7615AMXX_Get_SNS_Touch(Sns_Count,(FTH[sensor_open[Sns_Count]]*CFG_Rb*10/200)/10)”;
+更新日期：2018-12-24
+1)增加Ds参数配置;
+2)优化头文件组织;
+BYD_MCU02_BF7615AMXX_V1.0.2
+更新日期：2018-12-06
+1)优化Cs_Sw = 1时，Adjust时间；
+2)IIC_Slave_Init()函数中，”IICCON &= (~IIC_SR);//IIC转换速率适应400K“修改为“IICCON |= (IIC_SR);//IIC转换速率适应100K”
+3)ADC参数配置及校准模式修复；
+BYD_MCU02_BF7615AMXX_V1.0.2
+更新日期：2018-11-29
+1)增加WDT供电时选择配置;
+2)头文件放到config.h
+3)增加“CTK_LP_Set、CTK_Prs_Sw”参数配置；
+4)优化库函数参数(XX_V1_2.Lib)
+BYD_MCU02_BF7615AMXX_V1.0.1
+更新日期：2018-11-12
+1)优化变量；
+更新日期：2018-10-29
+1)更新电流自适应；
+更新日期：2018-10-08-19:11
+1)初版
+/****************************************************/
+
+/****************************************************************************************/
+说明：此项目工程为应用参考例程，实际项目根据实际项目情况进行相关参数和功能测试验证。
+/****************************************************************************************/
