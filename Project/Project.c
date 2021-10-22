@@ -5,7 +5,8 @@ Control_t xdata Control;
 volatile uint32_t timer_avr;
 volatile uint16_t timer_cnt;
 
-uint16_t Timer_Value=0;
+//uint16_t Timer_Value=0;
+
 
 
 /****************************************************************************/
@@ -16,15 +17,15 @@ void SysTick(void)
     //---------------
 }
 /****************************************************************************/
-void Timer_Value_ISR(void)
-{
-	Timer_Value++;
+//void Timer_Value_ISR(void)
+//{
+//	Timer_Value++;
 
-	if(Timer_Value == 60000)
-	{
-		Timer_Value = 0;
-	}
-}
+//	if(Timer_Value == 60000)
+//	{
+//		Timer_Value = 0;
+//	}
+//}
 
 /****************************************************************************/
 
@@ -45,14 +46,22 @@ void Project(void)//·¶Àý
 /****************************************************************************/
 void Event_Scheduled_Timer(Timers_t timer_id)
 {
-    uint16_t temp;
+    uint8_t temp;
 
     switch(timer_id)
     {
         case RELAY_TIMER:
             Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
             //---------------------
-            temp = (timer_avr / timer_cnt);
+//						temp = (Instant_DutyCycle / Counter_PWM);
+//				
+//						Instant_DutyCycle = 0;
+//						Counter_PWM = 0;
+				
+				
+            temp = (timer_avr / timer_cnt);						
+						UART0_Send_Byte(temp);
+				
             timer_avr = 0;
             timer_cnt = 0;
             Control.Value = 0;
@@ -61,28 +70,28 @@ void Event_Scheduled_Timer(Timers_t timer_id)
             //340 ile 350 aras? seviye 3
             //420 ile 430 aras? seviye 4
             //490 ile 510 aras? seviye 5
-            if(temp > 230 && temp < 270)
+            if(temp > 5 && temp < 15)
             {
                 Control.Bits.RL0 = 1;                
             }
-            else if(temp > 270 && temp < 300)
+            else if(temp > 15 && temp <= 25)
             {
                 Control.Bits.RL0 = 1;
                 Control.Bits.RL1 = 1;
             }
-            else if(temp > 300 && temp < 360)
+            else if(temp > 25 && temp <= 35)
             {
                 Control.Bits.RL2 = 1;
             }
-            else if(temp > 360 && temp < 450)
+            else if(temp > 35 && temp <= 45)
             {
                 Control.Bits.RL3 = 1;
             }
-            else if(temp > 450 && temp < 550)
+            else if(temp > 45 && temp <= 55)
             {
                 Control.Bits.RL4 = 1;
             }
-            else if(temp > 550 && temp < 1050)
+            else if(temp == 100)
             {
                 Control.Bits.RL5 = 1;
             }

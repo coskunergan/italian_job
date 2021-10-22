@@ -1,5 +1,8 @@
 #ifndef __BF7615AMXX_API_INT_H__
 #define __BF7615AMXX_API_INT_H__
+
+#include ".\Project\misratypedef.h"
+
 extern uchar xdata check_hz;
 extern uint xdata r_ze1;
 
@@ -118,6 +121,8 @@ extern void ExtInt2_Init(uchar TriggerMode);
 
 #if ExtInt3_EN
 extern void ExtInt3_Init(uchar TriggerMode);
+extern uint16_t Counter_PWM;
+extern float  Instant_DutyCycle;
 #endif
 
 #if ExtInt4_EN

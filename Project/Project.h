@@ -11,11 +11,11 @@
 
 #include ".\CTK_Library\Config.h"
 
-#include "misratypedef.h"
+#include ".\Project\misratypedef.h"
 
-#include "typedef.h"
+#include ".\Project\typedef.h"
 
-#include  "define.h"
+#include  ".\Project\define.h"
 
 
 ////#include  "display.h"
@@ -42,6 +42,7 @@ void Timer_Value_ISR(void);
 void Project_Init(void);
 void Project(void);
 
-extern uint16_t Timer_Value;
+extern volatile uint32_t timer_avr;
+extern volatile uint16_t timer_cnt;
 
 #endif

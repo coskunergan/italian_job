@@ -16,10 +16,10 @@ void main(void)
 ////    led_bur[0] = 19;
 ////    led_bur[1] = 19;
 ////    led_bur[2] = 19;
-	
+
     MCU_Init();
-	
-	  //--------------------------
+
+    //--------------------------
     RELAY_0_H;
     RELAY_1_L;
     RELAY_2_L;
@@ -27,13 +27,16 @@ void main(void)
     RELAY_4_L;
     RELAY_5_L;
     //----------------
-		Stop_All_Timers();
-		
-		Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
-		
-		enableinterrupt(); // En son enableydi bakilacak. Gereksizse yapma.
+    Stop_All_Timers();
 
-    while(1)
+    Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
+
+    enableinterrupt(); // En son enableydi bakilacak. Gereksizse yapma.
+		
+		SET_PB0_L;
+		SET_PB1_L;
+
+    while (1)
     {
 
         //Çå¿´ÃÅ¹·¡£
@@ -45,4 +48,5 @@ void main(void)
     }
 }
 
-
+ 
+//

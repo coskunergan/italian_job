@@ -512,7 +512,7 @@ void Function_Init(void)
 #endif
 
 #if ((Timer1_EN == 1))
-    Timer1_Init(1000);//定时器1初始化
+    Timer1_Init(65535);//定时器1初始化
 #endif
 
 #if Timer2_EN

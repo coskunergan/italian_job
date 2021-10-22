@@ -79,7 +79,7 @@
           <AfterMake>
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name>C:\Keil_v5\C51\BIN\srec_cat.exe Output\BYD_BF7615AMXX_V1_0_4.hex -Intel -o BinaryFile.bin -Binary</UserProg1Name>
+            <UserProg1Name>C:\Keil_v5\C51\BIN\srec_cat.exe Output\Project.hex -Intel -o BinaryFile.bin -Binary</UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>

@@ -1,5 +1,6 @@
 #include ".\CTK_Library\Config.h"
 
+uint8_t kenan=0;
 #if SLEEP_MODE
 bit Sleep_Flag = 1;
 uint xdata Sleep_Count = 0;
