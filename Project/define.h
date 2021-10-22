@@ -29,20 +29,20 @@ PB6 RL1
 */
 				
 				
-#define RELAY_5_H  SET_PH0_H
-#define RELAY_4_H  SET_PH0_H
-#define RELAY_3_H  SET_PH0_H
-#define RELAY_2_H  SET_PH0_H
-#define RELAY_1_H  SET_PH0_H
-#define RELAY_0_H  SET_PH0_H
+#define RELAY_5_H  SET_PB6_H
+#define RELAY_4_H  SET_PE0_L
+#define RELAY_3_H  SET_PE2_H
+#define RELAY_2_H  SET_PH7_H
+#define RELAY_1_H  SET_PE5_H
+#define RELAY_0_H  SET_PC0_H
 
 
-#define RELAY_5_L  SET_PH0_L
-#define RELAY_4_L  SET_PH0_L
-#define RELAY_3_L  SET_PH0_L
-#define RELAY_2_L  SET_PH0_L
-#define RELAY_1_L  SET_PH0_L
-#define RELAY_0_L  SET_PH0_L
+#define RELAY_5_L  SET_PB6_H
+#define RELAY_4_L  SET_PE0_L
+#define RELAY_3_L  SET_PE2_H
+#define RELAY_2_L  SET_PH7_H
+#define RELAY_1_L  SET_PE5_H
+#define RELAY_0_L  SET_PC0_L
 
 
 #define Counter_MaxValue	60000 
