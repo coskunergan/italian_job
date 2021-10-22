@@ -15,7 +15,7 @@
 
 
 /*
-R2 direnci yönü
+R2 direnci
 PC0 RL8
 PE5 RL7
 PE4 RL6
