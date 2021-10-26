@@ -96,27 +96,27 @@ void Ext0_ISR() interrupt 0
 
     }
     */
-    if (GET_INT0_FLAG(7))
+    if(GET_INT0_FLAG(7))
     {
         INT0_07_INT_FLAG_CLR;
 
         //=======检测市电频率========//
-        if (check_hz == 0)
+        if(check_hz == 0)
         {
             check_hz = 1;
         }
-        else if (check_hz == 1)
+        else if(check_hz == 1)
         {
             check_hz = 2;
         }
         r_ze1 = 0;
 
-        if (work_state == 2)
+        if(work_state == 2)
         {
-            if (b_J1_ONOFF)
+            if(b_J1_ONOFF)
             {
                 J1_ON;
-                if (dual_zone_a)
+                if(dual_zone_a)
                 {
                     J7_ON;
                 }
@@ -128,7 +128,7 @@ void Ext0_ISR() interrupt 0
             }
             else
             {
-                if (r_count_k1++ >= 25)
+                if(r_count_k1++ >= 25)
                 {
                     r_count_k1 = 25;
                     J1_OFF;
@@ -136,24 +136,24 @@ void Ext0_ISR() interrupt 0
                 }
             }
 
-            if (b_J2_ONOFF)
+            if(b_J2_ONOFF)
             {
                 J2_ON;
                 r_count_k2 = 0;
             }
             else
             {
-                if (r_count_k2++ >= 25)
+                if(r_count_k2++ >= 25)
                 {
                     r_count_k2 = 25;
                     J2_OFF;
                 }
             }
 
-            if (b_J3_ONOFF)
+            if(b_J3_ONOFF)
             {
                 J3_ON;
-                if (dual_zone_b)
+                if(dual_zone_b)
                 {
                     J8_ON;
                 }
@@ -165,28 +165,28 @@ void Ext0_ISR() interrupt 0
             }
             else
             {
-                if (r_count_k3++ >= 25)
+                if(r_count_k3++ >= 25)
                 {
                     r_count_k3 = 25;
                     J8_OFF;
                     J3_OFF;
                 }
             }
-            if (b_J4_ONOFF)
+            if(b_J4_ONOFF)
             {
                 J4_ON;
                 r_count_k4 = 0;
             }
             else
             {
-                if (r_count_k4++ >= 25)
+                if(r_count_k4++ >= 25)
                 {
                     r_count_k4 = 25;
                     J4_OFF;
                 }
             }
 
-            if (b_all_ONOFF)
+            if(b_all_ONOFF)
             {
                 Jall_ON;
             }
@@ -286,10 +286,14 @@ void Ext2_ISR() interrupt 9
 {
     INT2_INT_FLAG_CLR;//清除INT2中断标志
 
-    if (GET_PB4 == FALSE)
+    if(GET_PB4 == FALSE)
+    {
         SET_PB4_H;
+    }
     else
+    {
         SET_PB4_L;
+    }
 }
 #endif
 
@@ -306,13 +310,13 @@ void Ext2_ISR() interrupt 9
 //-----------------------------------------------------------------//
 #if ExtInt3_EN
 #pragma message "编译，void ExtInt3_Init(uchar TriggerMode)函数"
-uint16_t Counter_PWM = 0;
-uint32_t 	Instant_DutyCycle;
-uint16_t TimeRising = 0;
-uint16_t TimeFalling = 0;
-uint16_t TimeLastRising = 0;
-uint16_t HighTime = 0;
-FlagStatus_t Calculate_Flag = RESET;
+//uint16_t Counter_PWM = 0;
+//uint32_t  Instant_DutyCycle;
+//uint16_t TimeRising = 0;
+//uint16_t TimeFalling = 0;
+//uint16_t TimeLastRising = 0;
+//uint16_t HighTime = 0;
+//FlagStatus_t Calculate_Flag = RESET;
 
 void ExtInt3_Init(uchar TriggerMode)
 {
@@ -333,14 +337,14 @@ void ExtInt3_Init(uchar TriggerMode)
 //-----------------------------------------------------------------//
 void Ext3_ISR() interrupt 21
 {
-	//    if (GET_PB3 == SET)
+    //    if (GET_PB3 == SET)
 //    {
 //        TimeRising = Timer_Value;
 
 //        if (Calculate_Flag = SET)
 //        {
 //            Calculate_Flag = RESET;
-//						Counter_PWM++;
+//                      Counter_PWM++;
 
 //            // INT high degeri
 //            if ((TimeFalling - TimeLastRising) < 0)
@@ -348,8 +352,8 @@ void Ext3_ISR() interrupt 21
 //                HighTime = Counter_MaxValue + (TimeFalling - TimeLastRising);
 //            }
 //            else
-//            { 
-//							
+//            {
+//
 //                HighTime = (TimeFalling - TimeLastRising);
 //            }
 //            // Duty cycle hesaplaninca counter artirilacak. 500ms degerlendirmesinde ortalama alinacak.
@@ -374,13 +378,13 @@ void Ext3_ISR() interrupt 21
 //        TimeFalling = Timer_Value;
 //        Calculate_Flag = SET;
 //    }
-		
+
     static uint16_t timer_backup = 0;
     uint16_t timer_capture = (TL1 + TH1 * 256);
-    
-		INT3_INT_FLAG_CLR;//清除INT2中断标志		
-		
-		
+
+    INT3_INT_FLAG_CLR;//清除INT2中断标志
+
+
     if(timer_backup == 0)
     {
         if(GET_PB3)
@@ -396,11 +400,11 @@ void Ext3_ISR() interrupt 21
     {
         if(GET_PB3)
         {
-            timer_avr +=  ((uint32_t)(timer_backup) * 100) / timer_capture;
-            timer_cnt++;  
-						TL1 = TH1 = 0;
-            timer_backup=0;    
-        }      
+            timer_avr += ((uint32_t)(timer_backup) * 100) / timer_capture;
+            timer_cnt++;
+            TL1 = TH1 = 0;
+            timer_backup = 0;
+        }
     }
 
 }
@@ -462,7 +466,7 @@ void Ext4_ISR() interrupt 22
 {
     INT4_INT_FLAG_CLR;//清除INT2中断标志
 
-    if (GET_PD0 == 0x00) //下降沿
+    if(GET_PD0 == 0x00)  //下降沿
     {
 
     }
@@ -471,7 +475,7 @@ void Ext4_ISR() interrupt 22
 
     }
 
-    if (GET_PD2 == 0x00)
+    if(GET_PD2 == 0x00)
     {
 
     }

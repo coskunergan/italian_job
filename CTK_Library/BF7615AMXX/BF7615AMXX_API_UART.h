@@ -2,7 +2,7 @@
 #define __BF7615AMXX_API_UART_H__
 
 
-#define UART0_EN							1	// 1:使能编译，0:不使能编译
+#define UART0_EN							0	// 1:使能编译，0:不使能编译
 #define UART0_PORT 						UART0_PC//选择UART0映射到UART0A_PE4/5(RXD,TXD),UART0B_PF4/5(RXD,TXD),UART0C_PC4/5(RXD,TXD)
 #define UART0_CFG_BAUD_RATE   9600 // 波特率选择2400/4800/9600/14400/19200/38400/57600/115200
 

@@ -4,11 +4,11 @@
 
 #include "Project.h"
 
-typedef enum 
-{	
-	RELAY_TIMER=0,	
-	NUMBER_OF_TIMER
-}Timers_t;
+typedef enum
+{
+    RELAY_TIMER = 0,
+    NUMBER_OF_TIMER
+} Timers_t;
 
 
 void Timers_Ms_Tick(void);
@@ -20,4 +20,4 @@ void Event_Scheduled_Timer(Timers_t timer_id);
 FlagStatus_t Is_Timer_Active(Timers_t timer_id);
 uint16_t Get_Timer_Elapsed(Timers_t timer_id);
 
-#endif 
+#endif

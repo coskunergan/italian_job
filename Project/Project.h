@@ -27,13 +27,13 @@ typedef union
     uint8_t Value;
     struct
     {
-        unsigned RL0		: 1;
-        unsigned RL1		: 1;
-        unsigned RL2 		: 1;
+        unsigned RL0        : 1;
+        unsigned RL1        : 1;
+        unsigned RL2        : 1;
         unsigned RL3    : 1;
-        unsigned RL4 		: 1;
-        unsigned RL5  	: 1;
-    }Bits;
+        unsigned RL4        : 1;
+        unsigned RL5    : 1;
+    } Bits;
 } Control_t;
 
 

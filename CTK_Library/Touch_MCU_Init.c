@@ -12,7 +12,7 @@ void CTK_Adjust(bit scan_mode)
 {
     uchar i = 0;
     uchar j = 2;
-    while(j--)//自适应次数
+    while(j--)  //自适应次数
     {
         WDT_CTRL = 7;
         for(i = 0; i < sensor_num; i++)
@@ -58,20 +58,20 @@ void CTK_Init(void)
     REG_DATA |= ((open_sns >> 24) & 0xFF); //配置IO与SNS功能
 
 //        TRISE |=0xc0;
-//		TRISF |=0x30;
-//		TRISG |=0x0f;
-//		TRISH |=0x3f;//设置为输入
+//      TRISF |=0x30;
+//      TRISG |=0x0f;
+//      TRISH |=0x3f;//设置为输入
 
 
-//		REG_ADDR = 0x26;REG_DATA |= ((open_sns)&0xFF);
-//		REG_ADDR = 0x27;REG_DATA |= ((open_sns>>8)&0xFF);
-//		REG_ADDR = 0x28;REG_DATA |= ((open_sns>>16)&0xFF);
-//		REG_ADDR = 0x29;REG_DATA |= ((open_sns>>24)&0xFF);//配置IO与SNS功能
+//      REG_ADDR = 0x26;REG_DATA |= ((open_sns)&0xFF);
+//      REG_ADDR = 0x27;REG_DATA |= ((open_sns>>8)&0xFF);
+//      REG_ADDR = 0x28;REG_DATA |= ((open_sns>>16)&0xFF);
+//      REG_ADDR = 0x29;REG_DATA |= ((open_sns>>24)&0xFF);//配置IO与SNS功能
 
-    //	REG_ADDR = 0x26;REG_DATA |= 0X00;
-    //	REG_ADDR = 0x27;REG_DATA |= 0x0c;
-    //	REG_ADDR = 0x28;REG_DATA |= 0xf3;
-    //	REG_ADDR = 0x29;REG_DATA |= 0x3f;//配置IO与SNS功能
+    //  REG_ADDR = 0x26;REG_DATA |= 0X00;
+    //  REG_ADDR = 0x27;REG_DATA |= 0x0c;
+    //  REG_ADDR = 0x28;REG_DATA |= 0xf3;
+    //  REG_ADDR = 0x29;REG_DATA |= 0x3f;//配置IO与SNS功能
 
     if(Mode == 1)
     {
@@ -100,12 +100,12 @@ void CTK_Init(void)
 
     if(ctk_mod == 1)
     {
-        EA = 0;											//关总中断
-        CTK_IP_CLR;									//设置CTK中断优级为低
-        CTK_IE_SET;									//开CTK中断使能
+        EA = 0;                                         //关总中断
+        CTK_IP_CLR;                                 //设置CTK中断优级为低
+        CTK_IE_SET;                                 //开CTK中断使能
         CTK_ADDR_SET(sensor_open[0]);//开启第一个通道
         CTK_START;
-        EA = 1;											//开总中断
+        EA = 1;                                         //开总中断
     }
     TRISE &= 0xcf;
 
@@ -133,8 +133,8 @@ void Init_IO(void)
 #endif
 
 #if (TRACEMODE == TRUE)
-//		SET_PB3_IO_OUT;
-//		SET_PB3_H;
+//      SET_PB3_IO_OUT;
+//      SET_PB3_H;
 #endif
 }
 
@@ -409,12 +409,12 @@ void Function_Init(void)
     ExtInt4_Init(0, 0x000000); //0xFFFFFF//外部中断4初始化
 #endif
 
-#if	VolDet_EN
+#if VolDet_EN
     LVDT_Init();//升压/降压检测初始化
 #endif
 
 
-#if	LED_SWITCH_EN
+#if LED_SWITCH_EN
 
 #if (LED_SER_ARR_EN == 1)
     LED_SER_Init();//LED串行点阵扫描初始化
@@ -448,7 +448,7 @@ void Function_Init(void)
 
 #endif
 
-#if	LCD_EN
+#if LCD_EN
 
     LCD_Init();
 
@@ -555,12 +555,12 @@ void Function_Init(void)
 
 
 
-#if	VolDet_EN
+#if VolDet_EN
     LVDT_Init();//升压/降压检测初始化
 #endif
 
 
-#if	LED_SWITCH_EN
+#if LED_SWITCH_EN
 
 #if (LED_SER_ARR_EN == 1)
     LED_SER_Init();//LED串行点阵扫描初始化
@@ -570,7 +570,7 @@ void Function_Init(void)
 
 #endif
 
-#if	LCD_EN
+#if LCD_EN
 
     LCD_Init();
 
@@ -586,7 +586,7 @@ void Function_Init(void)
 
 //-----------------------------------------------------------------//
 //函数名称： void MCU_Init(void)
-//函数功能:		MUC初始化
+//函数功能:     MUC初始化
 //输入参数： 无
 //返 回 值： 无
 //-----------------------------------------------------------------//
@@ -594,7 +594,7 @@ void MCU_Init(void)
 {
 
 
-#if	POW_DOWN_RST_EN
+#if POW_DOWN_RST_EN
 #pragma message "编译,BOR功能"
     BOR_SET(0);//0为开掉电复位，1关掉电复位
 #endif

@@ -68,7 +68,7 @@ uchar TH0_Reload = 0;
 uchar TL0_Reload = 0;
 
 #if SNS_NUM
-    uint xdata ctk_soft_reset_max_count = 30000;
+uint xdata ctk_soft_reset_max_count = 30000;
 #endif
 
 uint xdata sclen_soft_reset_count = 0;
@@ -88,62 +88,62 @@ void led(void)
 //====================================================================//
 //＝＝＝＝＝＝＝＝＝＝ 数码管显示 =====================================
 //===================================================================//
-    switch (led_state)
+    switch(led_state)
     {
-    case 0:
-        shist = 0xff;
-        COM5 = 0;
+        case 0:
+            shist = 0xff;
+            COM5 = 0;
 //             COM1=1;
-        shist = led_site[led_bur[0]] & dot[0];
-        pwm_conut = 0;
-        led_state = 1;
-        break;
-    case 1:
-        shist = 0xff;
-        COM1 = 0;
-        //         COM2=1;
-        shist = led_site[led_bur[1]] & dot[1];
-        pwm_conut = 0;
-        led_state = 2;
-        break;
-    case 2:
-        shist = 0xff;
-        COM2 = 0;
+            shist = led_site[led_bur[0]] & dot[0];
+            pwm_conut = 0;
+            led_state = 1;
+            break;
+        case 1:
+            shist = 0xff;
+            COM1 = 0;
+            //         COM2=1;
+            shist = led_site[led_bur[1]] & dot[1];
+            pwm_conut = 0;
+            led_state = 2;
+            break;
+        case 2:
+            shist = 0xff;
+            COM2 = 0;
 //             COM3=1;
-        shist = led_site[led_bur[2]] & dot[2];
-        pwm_conut = 0;
-        led_state = 3;
-        break;
+            shist = led_site[led_bur[2]] & dot[2];
+            pwm_conut = 0;
+            led_state = 3;
+            break;
 
-    case 3:
-        shist = 0xff;
-        COM3 = 0;
-        //     COM4=1;
-        shist = led_site[led_bur[3]] & dot[3];
-        pwm_conut = 0;
-        led_state = 4;
-        break;
+        case 3:
+            shist = 0xff;
+            COM3 = 0;
+            //     COM4=1;
+            shist = led_site[led_bur[3]] & dot[3];
+            pwm_conut = 0;
+            led_state = 4;
+            break;
 
-    case 4:
-        shist = 0xff;
-        COM4 = 0;
-        COM6 = 1;
-        shist = led_site[led_bur[4]];
-        pwm_conut = 0;
-        led_state = 5;
-        break;
-    case 5:
+        case 4:
+            shist = 0xff;
+            COM4 = 0;
+            COM6 = 1;
+            shist = led_site[led_bur[4]];
+            pwm_conut = 0;
+            led_state = 5;
+            break;
+        case 5:
 
-        shist = 0xff;
-        COM6 = 0;
-        COM5 = 1;
-        shist = led_site[led_bur[5]];
-        pwm_conut = 0;
-        led_state = 0;
-        break;
+            shist = 0xff;
+            COM6 = 0;
+            COM5 = 1;
+            shist = led_site[led_bur[5]];
+            pwm_conut = 0;
+            led_state = 0;
+            break;
 
-    default:
-        break;
+        default:
+            break;
     }
 }
 
@@ -152,18 +152,18 @@ void led(void)
 #endif
 
 #if Timer1_EN
-    uchar TH1_Reload = 0;
-    uchar TL1_Reload = 0;
+uchar TH1_Reload = 0;
+uchar TL1_Reload = 0;
 #endif
 
 #if Timer2_EN
-    uchar TH2_Reload = 0;
-    uchar TL2_Reload = 0;
+uchar TH2_Reload = 0;
+uchar TL2_Reload = 0;
 #endif
 
 #if Timer3_EN
-    uchar TH3_Reload = 0;
-    uchar TL3_Reload = 0;
+uchar TH3_Reload = 0;
+uchar TL3_Reload = 0;
 #endif
 
 
@@ -180,7 +180,7 @@ void Reset_Cnt_Add()
 {
     ctk_soft_reset_count++;
 
-    if (ctk_soft_reset_count >= ctk_soft_reset_max_count)
+    if(ctk_soft_reset_count >= ctk_soft_reset_max_count)
     {
         ctk_soft_reset_count = 0;
         SOFT_RST = 0x55;
@@ -201,10 +201,10 @@ void Reset_Cnt_Add()
 void Set_SCLEN(void)
 {
 
-    if (SCLEN == 0)
+    if(SCLEN == 0)
     {
         sclen_soft_reset_count++;//SCLEN未释放计数
-        if (sclen_soft_reset_count >= sclen_soft_reset_max_count)
+        if(sclen_soft_reset_count >= sclen_soft_reset_max_count)
         {
             SCLEN_SET;
             sclen_soft_reset_count = 0;
@@ -289,7 +289,7 @@ void Timer0_ISR() interrupt 1
 
 #if SNS_NUM
     Reset_Cnt_Add();
-    if (keys_flag != 0)
+    if(keys_flag != 0)
     {
         long_key_clear_count++;
     }
@@ -309,29 +309,29 @@ void Timer0_ISR() interrupt 1
 #endif
 
 #if IDLE_MODE
-    if (keys_flag == 0)
+    if(keys_flag == 0)
     {
 
-        if (Idle_Flag == 0)
+        if(Idle_Flag == 0)
         {
             Idle_Time_Count1++;
-            if (Idle_Time_Count1 >= Idle_Time_Count)
+            if(Idle_Time_Count1 >= Idle_Time_Count)
             {
                 Idle_Time_Count1 = 0;
                 Idle_Wait_Count++;
-                if (Idle_Wait_Count > (Step_In_Idle_Time - 50))
+                if(Idle_Wait_Count > (Step_In_Idle_Time - 50))
                 {
-                    if (Mode == 1)
+                    if(Mode == 1)
                     {
                         parallel_mode = 1;
                     }
                 }
-                if (Idle_Wait_Count > Step_In_Idle_Time)
+                if(Idle_Wait_Count > Step_In_Idle_Time)
                 {
 
                     Idle_Wait_Count = 0;
 
-                    if (Mode == 1)
+                    if(Mode == 1)
                     {
                         Idle_Flag = 1;
                     }
@@ -355,12 +355,12 @@ void Timer0_ISR() interrupt 1
 
 #if(VolDet_EN == 1)
 
-    if (Low_Volotage_Flag == 1)
+    if(Low_Volotage_Flag == 1)
     {
-        if (Low_Volotage_Flag_Count < 10000)
+        if(Low_Volotage_Flag_Count < 10000)
         {
             Low_Volotage_Flag_Count++;
-            if (Low_Volotage_Flag_Count > 1)
+            if(Low_Volotage_Flag_Count > 1)
             {
                 Low_Volotage_Flag = 0;
                 Low_Volotage_Flag_First = 1;
@@ -377,14 +377,14 @@ void Timer0_ISR() interrupt 1
 
 
 
-    if (r_10ms++ >= 9)
+    if(r_10ms++ >= 9)
     {
 
         r_10ms = 0;
         b_10ms = 1;
 
         //  r_ze1++;
-        if (r_ze1 > 250)
+        if(r_ze1 > 250)
         {
             r_ze1 = 251;
             error_state = 7;
@@ -392,30 +392,30 @@ void Timer0_ISR() interrupt 1
         }
         else
         {
-            if (error_state == 7)
+            if(error_state == 7)
             {
                 error_state = 0;
                 b_error = 1;
             }
         }
 
-        if (r_1s++ >= 99)
+        if(r_1s++ >= 99)
         {
             r_1s = 0;
             b_1s = 1;
             //Work_Stste();
             Vtc_Procces();
             //   if(r_ze1<100)r_ze1++;
-            if (b_timing[0] == 1)
+            if(b_timing[0] == 1)
             {
-                if (timing[0] > 0)
+                if(timing[0] > 0)
                 {
                     r_ting1s[0]++;
 
-                    if (r_ting1s[0] >= 60)
+                    if(r_ting1s[0] >= 60)
                     {
                         r_ting1s[0] = 0;
-                        if (--timing[0] == 0)
+                        if(--timing[0] == 0)
                         {
                             abcd_lu[0] = 0;
                             beep_30s = 30;
@@ -426,13 +426,13 @@ void Timer0_ISR() interrupt 1
             }
             else
             {
-                if (delay_work1[0] > 0)
+                if(delay_work1[0] > 0)
                 {
-                    if (--delay_work1[0] == 0)
+                    if(--delay_work1[0] == 0)
                     {
                         abcd_lu[0] = 0;
                         s_beep = B_buer;
-                        if ((abcd_lu[0] == 0) && (abcd_lu[1] == 0) && (abcd_lu[2] == 0) && (abcd_lu[3] == 0))
+                        if((abcd_lu[0] == 0) && (abcd_lu[1] == 0) && (abcd_lu[2] == 0) && (abcd_lu[3] == 0))
                         {
                             delay_auto_off = 20;
                         }
@@ -441,15 +441,15 @@ void Timer0_ISR() interrupt 1
             }
 
 
-            if (b_timing[1] == 1)
+            if(b_timing[1] == 1)
             {
-                if (timing[1] > 0)
+                if(timing[1] > 0)
                 {
                     r_ting1s[1]++;
-                    if (r_ting1s[1] >= 60)
+                    if(r_ting1s[1] >= 60)
                     {
                         r_ting1s[1] = 0;
-                        if (--timing[1] == 0)
+                        if(--timing[1] == 0)
                         {
                             abcd_lu[1] = 0;
                             beep_30s = 30;
@@ -460,13 +460,13 @@ void Timer0_ISR() interrupt 1
             }
             else
             {
-                if (delay_work1[1] > 0)
+                if(delay_work1[1] > 0)
                 {
-                    if (--delay_work1[1] == 0)
+                    if(--delay_work1[1] == 0)
                     {
                         abcd_lu[1] = 0;
                         s_beep = B_buer;
-                        if ((abcd_lu[0] == 0) && (abcd_lu[1] == 0) && (abcd_lu[2] == 0) && (abcd_lu[3] == 0))
+                        if((abcd_lu[0] == 0) && (abcd_lu[1] == 0) && (abcd_lu[2] == 0) && (abcd_lu[3] == 0))
                         {
                             delay_auto_off = 20;
                         }
@@ -474,15 +474,15 @@ void Timer0_ISR() interrupt 1
                 }
             }
 
-            if (b_timing[2] == 1)
+            if(b_timing[2] == 1)
             {
-                if (timing[2] > 0)
+                if(timing[2] > 0)
                 {
                     r_ting1s[2]++;
-                    if (r_ting1s[2] >= 60)
+                    if(r_ting1s[2] >= 60)
                     {
                         r_ting1s[2] = 0;
-                        if (--timing[2] == 0)
+                        if(--timing[2] == 0)
                         {
                             abcd_lu[2] = 0;
                             beep_30s = 30;
@@ -493,13 +493,13 @@ void Timer0_ISR() interrupt 1
             }
             else
             {
-                if (delay_work1[2] > 0)
+                if(delay_work1[2] > 0)
                 {
-                    if (--delay_work1[2] == 0)
+                    if(--delay_work1[2] == 0)
                     {
                         abcd_lu[2] = 0;
                         s_beep = B_buer;
-                        if ((abcd_lu[0] == 0) && (abcd_lu[1] == 0) && (abcd_lu[2] == 0) && (abcd_lu[3] == 0))
+                        if((abcd_lu[0] == 0) && (abcd_lu[1] == 0) && (abcd_lu[2] == 0) && (abcd_lu[3] == 0))
                         {
                             delay_auto_off = 20;
                         }
@@ -507,15 +507,15 @@ void Timer0_ISR() interrupt 1
                 }
             }
 
-            if (b_timing[3] == 1)
+            if(b_timing[3] == 1)
             {
-                if (timing[3] > 0)
+                if(timing[3] > 0)
                 {
                     r_ting1s[3]++;
-                    if (r_ting1s[3] >= 60)
+                    if(r_ting1s[3] >= 60)
                     {
                         r_ting1s[3] = 0;
-                        if (--timing[3] == 0)
+                        if(--timing[3] == 0)
                         {
                             abcd_lu[3] = 0;
                             beep_30s = 30;
@@ -526,13 +526,13 @@ void Timer0_ISR() interrupt 1
             }
             else
             {
-                if (delay_work1[3] > 0)
+                if(delay_work1[3] > 0)
                 {
-                    if (--delay_work1[3] == 0)
+                    if(--delay_work1[3] == 0)
                     {
                         abcd_lu[3] = 0;
                         s_beep = B_buer;
-                        if ((abcd_lu[0] == 0) && (abcd_lu[1] == 0) && (abcd_lu[2] == 0) && (abcd_lu[3] == 0))
+                        if((abcd_lu[0] == 0) && (abcd_lu[1] == 0) && (abcd_lu[2] == 0) && (abcd_lu[3] == 0))
                         {
                             delay_auto_off = 20;
                         }
@@ -540,15 +540,15 @@ void Timer0_ISR() interrupt 1
                 }
             }
 
-            if (b_timing[4] == 1)
+            if(b_timing[4] == 1)
             {
-                if (timing[4] > 0)
+                if(timing[4] > 0)
                 {
                     r_ting1s[4]++;
-                    if (r_ting1s[4] >= 60)
+                    if(r_ting1s[4] >= 60)
                     {
                         r_ting1s[4] = 0;
-                        if (--timing[4] == 0)
+                        if(--timing[4] == 0)
                         {
                             //  abcd_lu[3]=0;
                             beep_30s = 30;
@@ -613,17 +613,17 @@ void Timer1_ISR() interrupt 3
     TL1 = TL1_Reload;
     T1_INT_FLAG_CLR;//清除Timer1中断标志
 
- //   Timer_Value_ISR();
+//   Timer_Value_ISR();
 
-    if (GET_PB3)
+    if(GET_PB3)
     {
-       timer_avr = 100;        
+        timer_avr = 100;
     }
-		else
-		{
-			 timer_avr = 0;        
-		}
-		timer_cnt = 1;
+    else
+    {
+        timer_avr = 0;
+    }
+    timer_cnt = 1;
 }
 #endif
 
@@ -654,7 +654,7 @@ void Timer2_Init(unsigned int Timer2Ms, bit timer2_clk_sel)
     T2_CNT_MODE_SET(0);//Timer2定时步进模式选择：0：一个时钟步进，1：65536个时钟步进
     T2_MODE_SET(1);//bit1为0时手动重载模式，bit[1] 1为时自动重载模式
 
-    if (timer2_clk_sel == 0) //0为内部RC32K
+    if(timer2_clk_sel == 0)  //0为内部RC32K
     {
         T2_XTAL_SET(1);//Timer2 外部晶振开关,1为关，0为开
         T2_CLK_SET(0);//Timer2定时时钟选择：0：内部RC32.7KHz，1：外部晶振32768Hz
@@ -704,7 +704,7 @@ void Timer3_Init(uint Timer3Us, bit timer3_clk_div)
     T3_INT_FLAG_CLR;//清除Timer1中断标志
     T3_CLK_DIV_SET((uchar)timer3_clk_div);//Timer3定时时钟分频选择：0：24MHz/12，1：24MHz/4
     T3_MODE_SET(1); //Timer3定时模式选择：0：手动重载模式，1：1自动重载模式
-    if (timer3_clk_div == 0)
+    if(timer3_clk_div == 0)
     {
 
         TH3_Reload = ((uint)((Timer3Us * 1.0) * ((2.0)))) >> 8;

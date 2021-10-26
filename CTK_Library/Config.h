@@ -14,8 +14,8 @@ typedef unsigned char BYTE;
 #define OPEN  1
 #define CLOSE 0
 
-#define TRACEMODE_UART	0
-#define TRACEMODE_IIC		1
+#define TRACEMODE_UART  0
+#define TRACEMODE_IIC       1
 
 
 #define CHIPTYPE   TRUE
@@ -37,8 +37,8 @@ typedef unsigned char BYTE;
 *******************FALSE: 工作模式********/
 #define TRACEMODE  0
 
-#define SNS_NUM 		0//1~32：配置最大按键扫描数
-#define CS_RAW_COUNT 	20//滤波处理按键扫描次数
+#define SNS_NUM         0//1~32：配置最大按键扫描数
+#define CS_RAW_COUNT    20//滤波处理按键扫描次数
 
 
 /***通道开启： SCAN_XX:0~31,SCAN_00~SCAN_SNS_NUM有效，SCAN_00不能为255***/
@@ -84,32 +84,32 @@ typedef unsigned char BYTE;
 
 
 //左起   A B C
-#define J1_ON    PB6=1	// A 内圈
-#define J1_OFF	 PB6=0	// A 内圈
+#define J1_ON    PB6=1  // A 内圈
+#define J1_OFF   PB6=0  // A 内圈
 
-#define J2_ON    PB7=1	  //C 
-#define J2_OFF   PB7=0	 //C
+#define J2_ON    PB7=1    //C 
+#define J2_OFF   PB7=0   //C
 
 //#define J3_ON    PE0=1
 //#define J3_OFF   PE0=0
 
 #define J3_ON    PE1=1// A 中圈
-#define J3_OFF	 PE1=0 // A 中圈
+#define J3_OFF   PE1=0 // A 中圈
 
-#define J4_ON    PE2=1	//	B
-#define J4_OFF	 PE2=0 	//  B
+#define J4_ON    PE2=1  //  B
+#define J4_OFF   PE2=0  //  B
 
 #define J6_ON    PE3=1
-#define J6_OFF	 PE3=0
+#define J6_OFF   PE3=0
 
 #define J7_ON    PE4=1
-#define J7_OFF	 PE4=0
+#define J7_OFF   PE4=0
 
 #define J8_ON    PE5=1 // A 外圈
-#define J8_OFF	 PE5=0 	// A 外圈
+#define J8_OFF   PE5=0  // A 外圈
 
 //#define J9_ON    _pa6=1
-//#define J9_OFF	 _pa6=0
+//#define J9_OFF     _pa6=0
 
 #define Jall_ON    {PE3=1;PE0=1;}
 #define Jall_OFF   {PE3=0;PE0=0;}
@@ -187,7 +187,7 @@ typedef unsigned char BYTE;
 #define PUIV30 300
 #define PUIV31 300
 
-#define	B_buer	15
+#define B_buer  15
 #define b_30mt 1800
 
 #define  NTC_HIGH  85
@@ -228,8 +228,8 @@ typedef unsigned char BYTE;
 #if SNS_NUM
 
 extern void CTK_Set_Para(void);
-extern unsigned int   code 	FTH[];
-extern unsigned int 	code 	PUIV[];
+extern unsigned int   code  FTH[];
+extern unsigned int     code    PUIV[];
 extern unsigned char  xdata sensor_open[];
 extern unsigned int   xdata pull_i_value[];
 extern unsigned char  xdata touch_left_count[];
@@ -238,8 +238,8 @@ extern unsigned char  xdata under_p_noise_count[];
 extern unsigned char  xdata over_n_noise_count[];
 extern unsigned char  xdata under_n_noise_count[];
 extern unsigned char  xdata n_base_line_reno_count[];
-extern unsigned int 	xdata rawData_Tem[];
-extern unsigned int 	xdata differ_tem[];
+extern unsigned int     xdata rawData_Tem[];
+extern unsigned int     xdata differ_tem[];
 extern unsigned int   xdata n_base_line[];
 extern unsigned char  xdata touch_confirm_count[];
 #endif

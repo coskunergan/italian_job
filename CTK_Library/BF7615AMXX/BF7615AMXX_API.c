@@ -138,7 +138,7 @@ void WDT_Init(void)
     RC_32K_VOL_SET(1);//1为RC32K 5V供电时选择，0为RC32K 3.3V供电时选择
     WDT_ON_OFF(0);//仅等于0x55时关闭看门狗
     WDT_CTRL = 7;//设置WDT溢出时间(0~15--18ms~2.304S)7--2.304S
-    WDT_IE_SET;	//开WDT中断使能
+    WDT_IE_SET; //开WDT中断使能
     EA = 1;//开总中断
 
 #endif

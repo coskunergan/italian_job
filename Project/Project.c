@@ -48,105 +48,113 @@ void Event_Scheduled_Timer(Timers_t timer_id)
 {
     uint8_t temp;
 
-    switch (timer_id)
+    switch(timer_id)
     {
-    case RELAY_TIMER:
-        Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
-        //---------------------
-//                      temp = (Instant_DutyCycle / Counter_PWM);
+        case RELAY_TIMER:
+            Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
+            //---------------------
+//      temp = (Instant_DutyCycle / Counter_PWM);
 //
-//                      Instant_DutyCycle = 0;
-//                      Counter_PWM = 0;
+//      Instant_DutyCycle = 0;
+//      Counter_PWM = 0;
 
 
-        temp = (timer_avr / timer_cnt);
-        UART0_Send_Byte(temp);
+            temp = (timer_avr / timer_cnt);
+//        UART0_Send_Byte(temp);
 
-        timer_avr = 0;
-        timer_cnt = 0;
-        Control.Value = 0;
-        //250 ile 275 aras? seviye 1
-        //280 ile 290 aras? seviye 2
-        //340 ile 350 aras? seviye 3
-        //420 ile 430 aras? seviye 4
-        //490 ile 510 aras? seviye 5
-        if (temp > 5 && temp < 15)
-        {
-            Control.Bits.RL0 = 1;
-        }
-        else if (temp > 15 && temp <= 25)
-        {
-            Control.Bits.RL0 = 1;
-            Control.Bits.RL1 = 1;
-        }
-        else if (temp > 25 && temp <= 35)
-        {
-            Control.Bits.RL2 = 1;
-        }
-        else if (temp > 35 && temp <= 45)
-        {
-            Control.Bits.RL3 = 1;
-        }
-        else if (temp > 45 && temp <= 55)
-        {
-            Control.Bits.RL4 = 1;
-        }
-        else if (temp == 100)
-        {
-            Control.Bits.RL5 = 1;
-        }
-        //--------------------
-        if (Control.Bits.RL0)
-        {
-            RELAY_0_H;
-        }
-        else
-        {
-            RELAY_0_L;
-        }
-        if (Control.Bits.RL1)
-        {
-            RELAY_1_H;
-        }
-        else
-        {
-            RELAY_1_L;
-        }
-        if (Control.Bits.RL2)
-        {
-            RELAY_2_H;
-        }
-        else
-        {
-            RELAY_2_L;
-        }
-        if (Control.Bits.RL3)
-        {
-            RELAY_3_H;
-        }
-        else
-        {
-            RELAY_3_L;
-        }
-        if (Control.Bits.RL4)
-        {
-            RELAY_4_H;
-        }
-        else
-        {
-            RELAY_4_L;
-        }
-        if (Control.Bits.RL5)
-        {
-            RELAY_5_H;
-        }
-        else
-        {
-            RELAY_5_L;
-        }
-        break;
-    default:
-        break;
+            timer_avr = 0;
+            timer_cnt = 0;
+//        Control.Value = 0; //Bu satir çalismadi bakilacak. Bitleri sifirlamiyor.
+
+            Control.Bits.RL0 = 0;
+            Control.Bits.RL1 = 0;
+            Control.Bits.RL2 = 0;
+            Control.Bits.RL3 = 0;
+            Control.Bits.RL4 = 0;
+            Control.Bits.RL5 = 0;
+
+            //250 ile 275 aras? seviye 1
+            //280 ile 290 aras? seviye 2
+            //340 ile 350 aras? seviye 3
+            //420 ile 430 aras? seviye 4
+            //490 ile 510 aras? seviye 5
+            if(temp > 5 && temp < 15)
+            {
+                Control.Bits.RL0 = 1;
+            }
+            else if(temp > 15 && temp <= 25)
+            {
+                Control.Bits.RL0 = 1;
+                Control.Bits.RL1 = 1;
+            }
+            else if(temp > 25 && temp <= 35)
+            {
+                Control.Bits.RL2 = 1;
+            }
+            else if(temp > 35 && temp <= 45)
+            {
+                Control.Bits.RL3 = 1;
+            }
+            else if(temp > 45 && temp <= 55)
+            {
+                Control.Bits.RL4 = 1;
+            }
+            else if(temp == 100)
+            {
+                Control.Bits.RL5 = 1;
+            }
+            //--------------------
+            if(Control.Bits.RL0)
+            {
+                RELAY_0_H;
+            }
+            else
+            {
+                RELAY_0_L;
+            }
+            if(Control.Bits.RL1)
+            {
+                RELAY_1_H;
+            }
+            else
+            {
+                RELAY_1_L;
+            }
+            if(Control.Bits.RL2)
+            {
+                RELAY_2_H;
+            }
+            else
+            {
+                RELAY_2_L;
+            }
+            if(Control.Bits.RL3)
+            {
+                RELAY_3_H;
+            }
+            else
+            {
+                RELAY_3_L;
+            }
+            if(Control.Bits.RL4)
+            {
+                RELAY_4_H;
+            }
+            else
+            {
+                RELAY_4_L;
+            }
+            if(Control.Bits.RL5)
+            {
+                RELAY_5_H;
+            }
+            else
+            {
+                RELAY_5_L;
+            }
+            break;
+        default:
+            break;
     }
 }
 /****************************************************************************/

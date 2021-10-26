@@ -1,7 +1,6 @@
 #include ".\CTK_Library\Config.h"
 #include ".\Project\timer.h"
 
-
 void main(void)
 {
     //MCU_Init()初始化函数，调用函数有WDT_Init()、Default_Set_IO()、
@@ -20,7 +19,7 @@ void main(void)
     MCU_Init();
 
     //--------------------------
-    RELAY_0_H;
+    RELAY_0_L;
     RELAY_1_L;
     RELAY_2_L;
     RELAY_3_L;
@@ -32,11 +31,11 @@ void main(void)
     Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
 
     enableinterrupt(); // En son enableydi bakilacak. Gereksizse yapma.
-		
-		SET_PB0_L;
-		SET_PB1_L;
 
-    while (1)
+    SET_PB0_H;
+    SET_PB1_H;
+
+    while(1)
     {
 
         //清看门狗。
@@ -48,5 +47,5 @@ void main(void)
     }
 }
 
- 
+
 //

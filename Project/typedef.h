@@ -7,10 +7,10 @@ typedef union
     uint16_t Value;
     struct
     {
-        unsigned First_Pressed	: 1;
-        unsigned Display_Flip 	: 1;
+        unsigned First_Pressed  : 1;
+        unsigned Display_Flip   : 1;
         unsigned Select_Timer_Display : 1;
-        unsigned System_Locked 	: 1;
+        unsigned System_Locked  : 1;
         unsigned Show_StartScreen: 1;
         unsigned System_Pause   : 1;
         unsigned Int_Overheat   : 1;
@@ -28,9 +28,9 @@ typedef enum
 
 typedef enum
 {
-    NO_ERROR =			0x00,
-    OVERHEAT =			0x01,
-    NO_CONNECTION_NTC =	0x02,
+    NO_ERROR =          0x00,
+    OVERHEAT =          0x01,
+    NO_CONNECTION_NTC = 0x02,
 } Zone_Error_t;
 
 typedef enum
@@ -67,9 +67,9 @@ typedef enum
 
 typedef enum
 {
-    LED_OFF =		0x00,
-    LED_ON  =	    0xFF,
-    LED_DIMMER =	0x80
+    LED_OFF =       0x00,
+    LED_ON  =       0xFF,
+    LED_DIMMER =    0x80
 } StByLed_State;
 
 typedef enum
