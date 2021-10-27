@@ -78,28 +78,28 @@ void Event_Scheduled_Timer(Timers_t timer_id)
             //340 ile 350 aras? seviye 3
             //420 ile 430 aras? seviye 4
             //490 ile 510 aras? seviye 5
-            if(temp > 5 && temp < 15)
+            if(temp >= 15 && temp < 19)
             {
                 Control.Bits.RL0 = 1;
             }
-            else if(temp > 15 && temp <= 25)
+            else if(temp >= 19 && temp <= 23)
             {
                 Control.Bits.RL0 = 1;
                 Control.Bits.RL1 = 1;
             }
-            else if(temp > 25 && temp <= 35)
+            else if(temp > 23 && temp <= 32)
             {
                 Control.Bits.RL2 = 1;
             }
-            else if(temp > 35 && temp <= 45)
+            else if(temp > 32 && temp <= 40)
             {
                 Control.Bits.RL3 = 1;
             }
-            else if(temp > 45 && temp <= 55)
+            else if(temp > 40 && temp <= 50)
             {
                 Control.Bits.RL4 = 1;
             }
-            else if(temp == 100)
+            else if(temp > 75 && (temp != 100))
             {
                 Control.Bits.RL5 = 1;
             }
