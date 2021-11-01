@@ -393,26 +393,26 @@ void UART2_Init(void)
 //	}
 
 //	#pragma disable //发送不允许其它中断打断
-	void UART2_Send_Byte(uchar willSendByte)
-	{
-			UART2_INT_IF_TF_CLR(1);//写1清除UART2_TF标志位
-			UART2_INT_IF_TE_CLR(1);//写1清除UART2_TE标志位
-			UART2_INT_IF_RF_CLR(1);//写1清除UART2_RF标志位
-			UART2_TRANS_ENABLE();//UART2发送器使能,1为打开，0为关闭，清0再写1可以排队发送一个闲置字符
-			UART2_TX_EMPTY_IE_SET(0);	//UART2发送缓存空中断使能,1为中断使能，0为中断禁止
-			if(SCI_C2 & 0x08)
-			{
+void UART2_Send_Byte(uchar willSendByte)
+{
+    UART2_INT_IF_TF_CLR(1);//写1清除UART2_TF标志位
+    UART2_INT_IF_TE_CLR(1);//写1清除UART2_TE标志位
+    UART2_INT_IF_RF_CLR(1);//写1清除UART2_RF标志位
+    UART2_TRANS_ENABLE();//UART2发送器使能,1为打开，0为关闭，清0再写1可以排队发送一个闲置字符
+    UART2_TX_EMPTY_IE_SET(0);	//UART2发送缓存空中断使能,1为中断使能，0为中断禁止
+    if(SCI_C2 & 0x08)
+    {
 
-				UART2_BUF = willSendByte;
-				while(UART2_TF == 0);
+        UART2_BUF = willSendByte;
+        while(UART2_TF == 0);
 
-				UART2_INT_IF_TF_CLR(1);//写1清除UART2_TF标志位
-				UART2_INT_IF_TE_CLR(1);//写1清除UART2_TE标志位
-				UART2_INT_IF_RF_CLR(1);//写1清除UART2_RF标志位
+        UART2_INT_IF_TF_CLR(1);//写1清除UART2_TF标志位
+        UART2_INT_IF_TE_CLR(1);//写1清除UART2_TE标志位
+        UART2_INT_IF_RF_CLR(1);//写1清除UART2_RF标志位
 
-			}
+    }
 
-	}
+}
 
 
 /* 串口2中断服务子程序 */

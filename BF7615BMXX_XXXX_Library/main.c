@@ -13,8 +13,8 @@ void main(void)
 
     //MCU_Init()³õÊ¼»¯º¯Êý
     MCU_Init();
-	
-	 //--------------------------
+
+    //--------------------------
     RELAY_0_L;
     RELAY_1_L;
     RELAY_2_L;
@@ -22,8 +22,8 @@ void main(void)
     RELAY_4_L;
     RELAY_5_L;
     //----------------
-	
-		Stop_All_Timers();
+
+    Stop_All_Timers();
 
     Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
 

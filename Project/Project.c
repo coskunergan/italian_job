@@ -60,7 +60,7 @@ void Event_Scheduled_Timer(Timers_t timer_id)
 
 
             temp = (timer_avr / timer_cnt);
-        UART2_Send_Byte(temp);
+//        UART2_Send_Byte(temp);
 
             timer_avr = 0;
             timer_cnt = 0;

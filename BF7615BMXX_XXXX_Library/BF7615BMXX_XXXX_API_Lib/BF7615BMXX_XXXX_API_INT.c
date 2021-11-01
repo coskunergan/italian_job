@@ -222,9 +222,9 @@ void ExtInt3_Init(uchar TriggerMode)
 void Ext3_ISR() interrupt 21
 {
     static uchar xdata addr_bak = 0;
-		static uint16_t timer_backup = 0;
-	  uint16_t timer_capture = (TL1 + TH1 * 256);
-	
+    static uint16_t timer_backup = 0;
+    uint16_t timer_capture = (TL1 + TH1 * 256);
+
     PUSH_REG_ADDR_SFR();
     INT3_INT_FLAG_CLR;//清除INT2中断标志
     POP_REG_ADDR_SFR();
@@ -250,7 +250,7 @@ void Ext3_ISR() interrupt 21
             timer_backup = 0;
         }
     }
-		
+
 }
 #endif
 

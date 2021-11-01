@@ -653,7 +653,7 @@ void Function_Init(void)
 
 #ifdef Timer0_EN
 #if Timer0_EN
-     Timer0_Init(999);//定时器0初始化
+    Timer0_Init(999);//定时器0初始化
 #endif
 #endif
 
