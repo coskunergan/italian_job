@@ -30,7 +30,7 @@ void main(void)
 
     Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
 
-    enableinterrupt(); // En son enableydi bakilacak. Gereksizse yapma.
+    enableinterrupt();
 
 //    SET_PB0_H;
 //    SET_PB1_H;

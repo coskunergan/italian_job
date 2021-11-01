@@ -9,7 +9,7 @@
 #ifndef _PROJECT_H
 #define _PROJECT_H
 
-#include ".\BF7615BMXX_XXXX_Library\Config.h"
+#include ".\CTK_Library\Config.h"
 
 #include ".\Project\misratypedef.h"
 

@@ -1,4 +1,6 @@
-#include ".\BF7615BMXX_XXXX_Library\Config.h"
+#include ".\CTK_Library\Config.h"
+
+
 
 #if (LCD_EN == 1)
 #pragma message "编译,LCD功能"
@@ -76,7 +78,7 @@ void LCD_Init(void)
     uchar i = 0, j = 0;
     EA = 0;//关总中断；
     LCD_IE_SET;//设置LCD中断优级为高，根据实际应运设置优先级
-    LCD_INT_FLAG_CLR;//清除LCD中断标志
+    LCD_INT_FLAG_CLR;//清除UART0中断标志
     LED_LCD_FUN_SET(1);//1为LED_LCD功能开，0为LED_LCD功能关
     LCD_FUN_SET(0);//1为LED功能，0为LCD功能
     LCD_CLK_SET(0);//0为内部RC32K,1为外部晶振32768Hz，2内部RC1MHz
@@ -88,14 +90,13 @@ void LCD_Init(void)
     LCD_CONSTRAT_SET(9);//对比度电压选择：(0~15)--(0.531V~1.00V)
     LCD_SEG_SEL_SET(0x00FFFFFF);
     LCD_DUTY_SET(1);//占空比配置：
-
-    //0:1/4占空比,1/3 偏置(COM0~COM3)--4*16,SEG0~SEG7,SEG16~SEG23
-    //1:1/8占空比,1/4 偏置(COM0~COM7)--8*16,SEG0~SEG7,SEG16~SEG23
-    //2:1/4占空比,1/3 偏置(COM0~COM3)--4*20,SEG0~SEG7,SEG16~SEG23,COM4~COM7共享为SEG24~SEG27
-    //3:1/5占空比,1/3 偏置(COM0~COM4)--5*19,SEG0~SEG7,SEG16~SEG23,COM5~COM7共享为SEG24~SEG26
-    //4:1/6占空比,1/3 偏置(COM0~COM5)--6*18,SEG0~SEG7,SEG16~SEG23,COM6~COM7共享为SEG24~SEG25
-    //5:1/6占空比,1/4 偏置(COM0~COM3)--4*16,SEG1~SEG7,SEG16~SEG23
-    //6/other:1/4占空比,1/3 偏置(COM0~COM3)--4*16,SEG1~SEG7,SEG16~SEG23
+    //0:1/4占空比,1/3 偏置(COM0~COM3)--4*28,SEG0~SEG27
+    //1:1/8占空比,1/4 偏置(COM0~COM7)--4*24,SEG0~SEG23
+    //2:1/4占空比,1/3 偏置(COM0~COM3)--4*28,SEG0~SEG23,COM4~COM7共享为SEG24~SEG27
+    //3:1/5占空比,1/3 偏置(COM0~COM4)--5*27,SEG0~SEG26
+    //4:1/6占空比,1/3 偏置(COM0~COM5)--6*26,SEG0~SEG23,COM6~COM7共享为SEG24~SEG25
+    //5:1/6占空比,1/4 偏置(COM0~COM5)--6*26,SEG1~SEG23,COM6~COM7共享为SEG24~SEG25
+    //6/other:1/4占空比,1/3 偏置(COM0~COM3)--4*28,SEG0~SEG27
 
 
     LCD_Data(0, 0xFFFFFFFF); //0x00000000
@@ -121,11 +122,8 @@ void LCD_Init(void)
 //-----------------------------------------------------------------//
 void LCD_ISR() interrupt 13
 {
-    static uchar xdata addr_bak = 0;
-    PUSH_REG_ADDR_SFR();
     LCD_INT_FLAG_CLR;	  // 清除LCD中断标志位
     LCD_START_SET(1);	 //LCD扫描开始停止控制，0为停止扫描，1为开始扫描
-    POP_REG_ADDR_SFR();
 }
 
 #endif

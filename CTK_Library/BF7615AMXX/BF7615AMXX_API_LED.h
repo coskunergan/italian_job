@@ -1,5 +1,5 @@
-#ifndef __BF7615BMXX_XXXX_API_LED_H__
-#define __BF7615BMXX_XXXX_API_LED_H__
+#ifndef __BF7615AMXX_API_LED_H__
+#define __BF7615AMXX_API_LED_H__
 
 
 #define	LED_SWITCH_EN				0//LED_EN使能配置	 	  1:使能编译，0:不使能编译
@@ -45,9 +45,9 @@ extern void LED_SER_Light_Set(ulong led_width_h, ulong led_width_l);
 #if (LED_MODE == 0)
 extern void LED_SER_Light_Set_Int(ulong led_width_h, ulong led_width_l);
 #endif
-extern void LED_SER_Dis_Num(uchar num, uchar dis_data);
+extern void LED_SER_Dis_Num2(uchar num, uchar dis_data);
 
-extern uchar code Led_ser_num[];
+extern uchar code Led_ser_num1[];
 extern uchar code Led_dp1;
 extern uchar code Led_dp2;
 extern uchar code Led_dp3;
