@@ -4,7 +4,7 @@
 
 timeout = 1
 
-connect '/C=5 /CFLOWCTRL=none /E /DS /AUTOWINCLOSE=on'
+connect '/C=6 /CFLOWCTRL=none /E /DS /AUTOWINCLOSE=on'
 setspeed 115200
 show -1
 

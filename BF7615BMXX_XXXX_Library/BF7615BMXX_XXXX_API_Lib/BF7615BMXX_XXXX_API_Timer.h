@@ -1,13 +1,10 @@
-#ifndef __BF7615AMXX_API_TIMER_H__
-#define __BF7615AMXX_API_TIMER_H__
-
-#define LED             0	//1:使能编译，0:不使能编译
+#ifndef __BF7615BMXX_XXXX_API_TIMER_H__
+#define __BF7615BMXX_XXXX_API_TIMER_H__
 
 #define	Timer0_EN				1	//Timer0使能配置，		 			1:使能编译，0:不使能编译
 #define	Timer1_EN				1	//Timer1使能配置，		 			1:使能编译，0:不使能编译
 #define	Timer2_EN				0	//Timer2使能配置，		 			1:使能编译，0:不使能编译
 #define	Timer3_EN				0	//Timer3使能配置，		 			1:使能编译，0:不使能编译
-
 
 #define T0_IE_SET  IEN0 |= 0x02//开Timer0中断使能 
 #define T0_IE_CLR  IEN0 &= ~0x02//关Timer0中断使能
@@ -35,10 +32,10 @@
 
 #define T2_CLK_SET(x) {TIMER2_CFG &= ~(0x04);TIMER2_CFG |= (0x04&(x<<2));}//Timer2定时时钟选择：0：内部RC32.7KHz，1：外部晶振32768Hz
 #define T2_XTAL_SET(x) {REG_ADDR = 0x2D;REG_DATA &= ~(0x10);REG_DATA |= (0x10&(x<<4));}//Timer2 外部晶振开关,1为关，0为开
-#define T2_IE_SET IEN2 |= 0x01//开Timer2中断使能 
-#define T2_IE_CLR IEN2 &= ~0x01//关Timer2中断使能
-#define T2_IP_SET IPL2 |= 0x01//设置Timer2中断优级为高
-#define T2_IP_CLR IPL2 = ~0X01//设置Timer2中断优级为低
+#define T2_IE_SET IEN1 |= 0x80//开Timer2中断使能 
+#define T2_IE_CLR IEN1 &= ~0x80//关Timer2中断使能
+#define T2_IP_SET IPL1 |= 0x80//设置Timer2中断优级为高
+#define T2_IP_CLR IPL1 &= ~0x80//设置Timer2中断优级为低
 #define T2_MODE_SET(x) 		 {TIMER2_CFG &= ~(0x02);TIMER2_CFG |= (0x02&(x<<1));}//Timer2定时模式选择：0：手动重载模式，1：1自动重载模式
 #define T2_CNT_MODE_SET(x) {TIMER2_CFG &= ~(0x08);TIMER2_CFG |= (0x08&(x<<3));}//Timer2定时步进模式选择：0：一个时钟步进，1：65536个时钟步进
 #define T2_INT_FLAG_CLR IRCON1 &= ~0x80;INT_PE_STAT = ~0x08//清除Timer2中断标志
@@ -62,11 +59,6 @@ extern uint xdata ctk_soft_reset_max_count;
 extern uint xdata sclen_soft_reset_count;
 extern uint xdata sclen_soft_reset_max_count;
 
-extern uchar xdata r_ting1s[5];
-extern bit b_1ms;
-extern bit b_10ms;
-extern bit b_1s;
-extern bit b_error;
 #endif
 
 #if Timer1_EN
@@ -80,7 +72,6 @@ extern void Timer2_Init(unsigned int Timer2Ms, bit timer2_clk_sel);
 #if Timer3_EN
 extern void Timer3_Init(uint Timer3Us, bit timer3_clk_div);
 #endif
-
 #if Timer0_EN
 extern uchar TH0_Reload;
 extern uchar TL0_Reload;
@@ -99,11 +90,6 @@ extern uchar TL2_Reload;
 #if Timer3_EN
 extern uchar TH3_Reload;
 extern uchar TL3_Reload;
-#endif
-
-#if LED
-extern uchar xdata dot[4];
-extern uchar xdata led_bur[6];
 #endif
 
 #endif

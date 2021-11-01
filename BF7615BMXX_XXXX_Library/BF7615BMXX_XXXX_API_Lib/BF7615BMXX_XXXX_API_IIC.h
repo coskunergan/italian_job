@@ -1,5 +1,5 @@
-#ifndef __BF7615AMXX_API_IIC_H__
-#define __BF7615AMXX_API_IIC_H__
+#ifndef __BF7615BMXX_XXXX_API_IIC_H__
+#define __BF7615BMXX_XXXX_API_IIC_H__
 
 
 #define IICS_EN					0	//IIC 口从机使能配置， 			1:使能编译，0:不使能编译
@@ -32,6 +32,8 @@
 #define IIC_PC 			0x00
 
 #define IIC_PORT_SET(x) {REG_ADDR = 0x34;REG_DATA &= ~(0x10);REG_DATA |= (0x10&(x<<4));}//IIC功能映射选择0-为选择PC4/5为串口，1选择PE4/5为串口
+#define IIC_AFIL_SET(x) {REG_ADDR = 0x50;REG_DATA &= ~(0x02);REG_DATA |= (0x02&(x<<1));}//IIC模拟滤波选择：1为选择模拟滤波，0为不选择模拟滤波
+#define IIC_DFIL_SET(x) {REG_ADDR = 0x50;REG_DATA &= ~(0x01);REG_DATA |= (0x01&(x<<0));}//IIC模拟滤波选择：1为选择数字滤波，0为不选择数字滤波
 
 #define IIC_IE_SET IEN1 |= 0x08												//开IIC中断使能
 #define IIC_IE_CLR IEN1 &= ~0x08											//关IIC中断使能
@@ -46,4 +48,8 @@ extern uint xdata SCLEN_SoftCnt;
 extern void IIC_Slave_Init(uchar IICSlaveAddr, uchar iic_port);
 #endif
 
+#if (TRACEMODE==1)
+extern unsigned long xdata keys_flag_Tracemode;
+extern unsigned long xdata keys_flag_Tracemode_H;
+#endif
 #endif
