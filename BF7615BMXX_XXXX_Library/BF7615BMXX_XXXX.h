@@ -1,27 +1,27 @@
 //**********************************************************************************
-//********************   copyright(c) 2017, BME company   **************************
+//********************   copyright(c) 2020, company   **************************
 //************************    All rights reserved    *******************************
-//*****************************  ---  BME  ---  ************************************
+//*****************************  ---    ---  ************************************
 //**********************************************************************************
 //=========================================================================
 //  Project Name : MCU02
-//  File    Name : BF7615AMXX.h
-//  Date         : 2018.08.08
+//  File    Name : BF7615BMXX_XXXX.h
+//  Date         : 2020.07.20
 //  By           : xs
 //  Version      : V1.0
 //=========================================================================
 
 
-#ifndef __BF7615AMXX_H__
-#define __BF7615AMXX_H__
+#ifndef __BF7615BMXX_XXXX_H__
+#define __BF7615BMXX_XXXX_H__
 /*  ----------------BYTE Register------------------  */
 sfr	DATAB					= 0x80;
 sfr	SP						= 0x81;
 sfr	DPL						= 0x82;
 sfr	DPH						= 0x83;
-sfr	TIMER3_CFG		= 0x84;
-sfr	TIMER3_SET_H	= 0x85;
-sfr	TIMER3_SET_L	= 0x86;
+sfr	TIMER3_CFG				= 0x84;
+sfr	TIMER3_SET_H			= 0x85;
+sfr	TIMER3_SET_L			= 0x86;
 sfr	PCON					= 0x87;
 sfr	TCON					= 0x88;
 sfr	TMOD					= 0x89;
@@ -29,16 +29,16 @@ sfr	TL0						= 0x8A;
 sfr	TL1						= 0x8B;
 sfr	TH0						= 0x8C;
 sfr	TH1						= 0x8D;
-sfr	SOFT_RST			= 0x8E;
+sfr	SOFT_RST				= 0x8E;
 sfr	DATAC					= 0x90;
-sfr	WDT_CTRL			= 0x91;
-sfr	WDT_EN				= 0x92;
-sfr	TIMER2_CFG		= 0x93;
-sfr	TIMER2_SET_H	= 0x94;
-sfr	TIMER2_SET_L	= 0x95;
+sfr	WDT_CTRL				= 0x91;
+sfr	WDT_EN					= 0x92;
+sfr	TIMER2_CFG				= 0x93;
+sfr	TIMER2_SET_H			= 0x94;
+sfr	TIMER2_SET_L			= 0x95;
 sfr	REG_ADDR			= 0x96;
 sfr	REG_DATA			= 0x97;
-sfr	DATAD					= 0x98;
+sfr	SCI_S1				= 0x98;//20-07-27
 sfr	PWM0_L_L			= 0x99;
 sfr	PWM0_L_H			= 0x9A;
 sfr	PWM0_H_L			= 0x9B;
@@ -46,6 +46,7 @@ sfr	PWM0_H_H			= 0x9C;
 sfr	PWM1_L_L			= 0x9D;
 sfr	PWM1_L_H			= 0x9E;
 sfr	PWM1_H_L			= 0x9F;
+sfr	P2_XH					= 0xA0;//鑻ヤ娇鐢ㄥ埌MOVX @Ri,A鎸囦护鏃讹紝鎿嶄綔pdata鍖烘椂锛孭2_XH闇�瑕佹竻0
 sfr	PWM1_H_H			= 0xA1;
 sfr	PWM2_L_L			= 0xA2;
 sfr	PWM2_L_H			= 0xA3;
@@ -66,19 +67,19 @@ sfr	DP_CON				= 0xB1;
 sfr	DP_MODE				= 0xB2;
 sfr	SCAN_WIDTH		= 0xB3;
 sfr	LED2_WIDTH		= 0xB4;
-sfr	SPI2_CFG1			= 0xB5;
-sfr	SPI2_CFG2			= 0xB6;
+sfr	SPI_CFG1			= 0xB5;//20-07-27
+sfr	SPI_CFG2			= 0xB6;//20-07-27
 sfr	IPL0					= 0xB8;
 sfr	DP_CON1				= 0xB9;
-sfr	SPI1_CFG1			= 0xBA;
-sfr	SPI1_CFG2			= 0xBB;
-sfr	SPI1_STATE		= 0xBC;
-sfr	SPI1_SPID			= 0xBD;
-sfr	SPI2_STATE		= 0xBE;
-sfr	SPI2_SPID			= 0xBF;
+sfr	SCI_C2				= 0xBA;//20-07-27
+sfr	SCI_C3				= 0xBB;//20-07-27
+sfr	SCI_S2				= 0xBC;//20-07-27
+sfr	SCI_D					= 0xBD;//20-07-27
+sfr	SPI_STATE		= 0xBE;//20-07-27
+sfr	SPI_SPID			= 0xBF;//20-07-27
 sfr	DATAF					= 0xC0;
 sfr	ADC_SPT				= 0xC1;
-sfr	ADCALC				= 0xC2;
+sfr	SCI_INT_CLR		= 0xC2;//20-07-27
 sfr	ADC_SCAN_CFG	= 0xC3;
 sfr	ADCCKC				= 0xC4;
 sfr	ADC_RDATAH		= 0xC5;
@@ -121,7 +122,7 @@ sfr	IICBUFFER			= 0xE9;
 sfr	TRISA					= 0xEA;
 sfr	TRISB					= 0xEB;
 sfr	TRISC					= 0xEC;
-sfr	TRISD					= 0xED;
+sfr	SCI_C1				= 0xED;//20-07-27
 sfr	TRISE					= 0xEE;
 sfr	TRISF					= 0xEF;
 sfr	B							= 0xF0;
@@ -178,18 +179,6 @@ sbit PC5  = DATAC ^ 5;
 sbit PC6  = DATAC ^ 6;
 sbit PC7  = DATAC ^ 7;
 
-
-/*  DATAD  */
-sbit PD0  = DATAD ^ 0;
-sbit PD1  = DATAD ^ 1;
-sbit PD2  = DATAD ^ 2;
-sbit PD3  = DATAD ^ 3;
-sbit PD4  = DATAD ^ 4;
-sbit PD5  = DATAD ^ 5;
-sbit PD6  = DATAD ^ 6;
-sbit PD7  = DATAD ^ 7;
-
-
 /*  IEN0  */
 sbit EX0  = IEN0 ^ 0;
 sbit ET0  = IEN0 ^ 1;
@@ -230,7 +219,7 @@ sbit PG0  = DATAG ^ 0;
 sbit PG1  = DATAG ^ 1;
 sbit PG2  = DATAG ^ 2;
 sbit PG3  = DATAG ^ 3;
-sbit PG4  = DATAG ^ 4;
+
 
 
 /*  PSW  */
@@ -265,9 +254,24 @@ sbit IIC_STOP  	= IICSTAT ^ 6;
 sbit IIC_START  = IICSTAT ^ 7;
 
 
+/*  SCI_S1  */
+sbit SCI_P  	= SCI_S1 ^ 0;
+sbit SCI_F  	= SCI_S1 ^ 1;
+sbit SCI_N  	= SCI_S1 ^ 2;
+sbit SCI_RO 	= SCI_S1 ^ 3;
+sbit SCI_I  	= SCI_S1 ^ 4;
+sbit SCI_RI  	= SCI_S1 ^ 5;
+sbit SCI_TF  	= SCI_S1 ^ 6;
+sbit SCI_TE  	= SCI_S1 ^ 7;
+
+
+
+
 /*  ----------------Bit Register------------------  */
 
-/**********************PA口**********************/
+/*  ----------------Bit Register------------------  */
+
+/**********************PA驴脷**********************/
 
 #define SET_PA0_IO_IN REG_ADDR = 0x33;REG_DATA &= ~0x80;TRISA |= 0x01
 #define SET_PA1_IO_IN TRISA |= 0x02
@@ -304,9 +308,9 @@ sbit IIC_START  = IICSTAT ^ 7;
 #define SET_PA2_PU_OFF REG_ADDR = 0x17;REG_DATA &= ~0x04
 #define SET_PA3_PU_OFF REG_ADDR = 0x17;REG_DATA &= ~0x08
 
-/**********************PA口**********************/
+/**********************PA驴脷**********************/
 
-/**********************PB口**********************/
+/**********************PB驴脷**********************/
 
 #define SET_PB0_IO_IN TRISB |= 0x01
 #define SET_PB1_IO_IN TRISB |= 0x02
@@ -371,9 +375,9 @@ sbit IIC_START  = IICSTAT ^ 7;
 #define SET_PB6_PU_OFF REG_ADDR = 0x18;REG_DATA &= ~0x40
 #define SET_PB7_PU_OFF REG_ADDR = 0x18;REG_DATA &= ~0x80
 
-/**********************PB口**********************/
+/**********************PB驴脷**********************/
 
-/**********************PC口**********************/
+/**********************PC驴脷**********************/
 
 #define SET_PC0_IO_IN TRISC |= 0x01
 #define SET_PC1_IO_IN TRISC |= 0x02
@@ -445,9 +449,9 @@ sbit IIC_START  = IICSTAT ^ 7;
 #define SET_PC4_OD_OFF REG_ADDR = 0x25;REG_DATA &= ~0x01
 #define SET_PC5_OD_OFF REG_ADDR = 0x25;REG_DATA &= ~0x02
 
-/**********************PC口**********************/
+/**********************PC驴脷**********************/
 
-/**********************PD口*********************/
+/**********************PD驴脷*********************/
 
 #define SET_PD0_IO_IN TRISD |= 0x01
 #define SET_PD1_IO_IN TRISD |= 0x02
@@ -512,9 +516,9 @@ sbit IIC_START  = IICSTAT ^ 7;
 #define SET_PD6_PU_OFF REG_ADDR = 0x1A;REG_DATA &= ~0x40
 #define SET_PD7_PU_OFF REG_ADDR = 0x1A;REG_DATA &= ~0x80
 
-/**********************PD口**********************/
+/**********************PD驴脷**********************/
 
-/**********************PE口*********************/
+/**********************PE驴脷*********************/
 
 #define SET_PE0_IO_IN TRISE |= 0x01
 #define SET_PE1_IO_IN TRISE |= 0x02
@@ -585,9 +589,9 @@ sbit IIC_START  = IICSTAT ^ 7;
 #define SET_PE4_OD_OFF REG_ADDR = 0x25;REG_DATA &= ~0x04
 #define SET_PE5_OD_OFF REG_ADDR = 0x25;REG_DATA &= ~0x08
 
-/**********************PE口**********************/
+/**********************PE驴脷**********************/
 
-/**********************PF口*********************/
+/**********************PF驴脷*********************/
 
 #define SET_PF0_IO_IN REG_ADDR = 0x27;REG_DATA &= ~0x10;TRISF |= 0x01
 #define SET_PF1_IO_IN REG_ADDR = 0x27;REG_DATA &= ~0x20;TRISF |= 0x02
@@ -652,9 +656,9 @@ sbit IIC_START  = IICSTAT ^ 7;
 #define SET_PF6_PU_OFF REG_ADDR = 0x1C;REG_DATA &= ~0x40
 #define SET_PF7_PU_OFF REG_ADDR = 0x1C;REG_DATA &= ~0x80
 
-/**********************PF口**********************/
+/**********************PF驴脷**********************/
 
-/**********************PG口*********************/
+/**********************PG驴脷*********************/
 
 #define SET_PG0_IO_IN REG_ADDR = 0x28;REG_DATA &= ~0x10;TRISG |= 0x01
 #define SET_PG1_IO_IN REG_ADDR = 0x28;REG_DATA &= ~0x20;TRISG |= 0x02
@@ -698,9 +702,9 @@ sbit IIC_START  = IICSTAT ^ 7;
 #define SET_PG3_PU_OFF REG_ADDR = 0x1D;REG_DATA &= ~0x08
 #define SET_PG4_PU_OFF REG_ADDR = 0x1D;REG_DATA &= ~0x10
 
-/**********************PG口**********************/
+/**********************PG驴脷**********************/
 
-/**********************PH口*********************/
+/**********************PH驴脷*********************/
 
 #define SET_PH0_IO_IN REG_ADDR = 0x29;REG_DATA &= ~0x01;TRISH |= 0x01
 #define SET_PH1_IO_IN REG_ADDR = 0x29;REG_DATA &= ~0x02;TRISH |= 0x02
@@ -766,6 +770,6 @@ sbit IIC_START  = IICSTAT ^ 7;
 #define SET_PH6_PU_OFF REG_ADDR = 0x1E;REG_DATA &= ~0x40
 #define SET_PH7_PU_OFF REG_ADDR = 0x1E;REG_DATA &= ~0x80
 
-/**********************PH口**********************/
+/**********************PH驴脷**********************/
 
 #endif

@@ -1,9 +1,8 @@
-#ifndef __BF7615AMXX_API_LCD_H__
-#define __BF7615AMXX_API_LCD_H__
-
+#ifndef __BF7615BMXX_XXXX_API_LCD_H__
+#define __BF7615BMXX_XXXX_API_LCD_H__
 
 #define LCD_EN									0	// 1:使能编译，0:不使能编译
-
+#if LCD_EN
 #define LED_LCD_FUN_SET(x)  		{DP_CON &= ~(0x40);DP_CON 	|= (0x40&(x<<6));}//1为LED_LCD功能开，0为LED_LCD功能关
 #define LCD_FUN_SET(x)    			{DP_CON &= ~(0x04);DP_CON 	|= (0x04&(x<<2));}//1为LED功能，0为LCD功能
 #define LCD_CLK_SET(x)    			{DP_MODE &= ~(0x60);DP_MODE |= (0x60&(x<<5));}//0为内部RC32K,1为外部晶振32768Hz，2内部RC1MHz
@@ -17,13 +16,13 @@
 //SEG口选择，SEG0~SEG27,对应的位为1,选择为SEG口功能
 #define LCD_DUTY_SET(x)  				{DP_CON &= ~(0x38);DP_CON 	|= (0x38&(x<<3));}//占空比配置：
 
-//0:1/4占空比,1/3 偏置(COM0~COM3)--4*28,SEG0~SEG27
-//1:1/8占空比,1/4 偏置(COM0~COM7)--8*24,SEG0~SEG23
-//2:1/4占空比,1/3 偏置(COM0~COM3)--4*28,SEG0~SEG23,COM4~COM7共享为SEG24~SEG27
-//3:1/5占空比,1/3 偏置(COM0~COM4)--5*27,SEG0~SEG26
-//4:1/6占空比,1/3 偏置(COM0~COM5)--6*26,SEG0~SEG23,COM6~COM7共享为SEG24~SEG25
-//5:1/6占空比,1/4 偏置(COM0~COM5)--6*26,SEG1~SEG23,COM6~COM7共享为SEG24~SEG25
-//6/other:1/4占空比,1/3 偏置(COM0~COM3)--4*28,SEG0~SEG27
+//0:1/4占空比,1/3 偏置(COM0~COM3)--4*16,SEG0~SEG7,SEG16~SEG23
+//1:1/8占空比,1/4 偏置(COM0~COM7)--8*16,SEG0~SEG7,SEG16~SEG23
+//2:1/4占空比,1/3 偏置(COM0~COM3)--4*20,SEG0~SEG7,SEG16~SEG23,COM4~COM7共享为SEG24~SEG27
+//3:1/5占空比,1/3 偏置(COM0~COM4)--5*19,SEG0~SEG7,SEG16~SEG23,COM5~COM7共享为SEG24~SEG26
+//4:1/6占空比,1/3 偏置(COM0~COM5)--6*18,SEG0~SEG7,SEG16~SEG23,COM6~COM7共享为SEG24~SEG25
+//5:1/6占空比,1/4 偏置(COM0~COM3)--4*16,SEG1~SEG7,SEG16~SEG23
+//6/other:1/4占空比,1/3 偏置(COM0~COM3)--4*16,SEG1~SEG7,SEG16~SEG23
 
 #define LCD_START_SET(x)  			{SCAN_START &= ~(0x01);SCAN_START |= (0x01&(x<<0));}//LCD扫描开始停止控制，0为停止扫描，1为开始扫描
 
@@ -47,6 +46,6 @@ extern uchar code Lcd_dp4;
 extern uchar code Lcd_dp5;
 extern uchar code Lcd_dp6;
 
-
+#endif
 
 #endif

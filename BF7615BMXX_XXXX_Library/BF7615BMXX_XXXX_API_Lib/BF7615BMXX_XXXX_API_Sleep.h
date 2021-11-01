@@ -1,5 +1,5 @@
-#ifndef __BF7615AMXX_API_SLEEP_H__
-#define __BF7615AMXX_API_SLEEP_H__
+#ifndef __BF7615BMXX_XXXX_API_SLEEP_H__
+#define __BF7615BMXX_XXXX_API_SLEEP_H__
 
 
 #define SLEEP_MODE   		0//设置Sleep模式：0关闭；1开启。

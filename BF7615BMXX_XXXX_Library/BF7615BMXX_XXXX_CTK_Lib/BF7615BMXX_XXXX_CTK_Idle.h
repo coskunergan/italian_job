@@ -1,5 +1,5 @@
-#ifndef __BF7615AMXX_API_IDLE_H__
-#define __BF7615AMXX_API_IDLE_H__
+#ifndef __BF7615BMXX_XXXX_CTK_IDLE_H__
+#define __BF7615BMXX_XXXX_CTK_IDLE_H__
 
 
 #define IDLE_MODE				0//设置Idle模式功能：0关闭；1开启。
@@ -15,9 +15,13 @@ extern uint xdata Idle_Time_Count;
 extern uint xdata Idle_Time_Count1;
 extern void Idle(void);
 extern void Idle_Wake_Up_Init(uint _StepInIdleTime, uint _IdleWakeUpTime);
+
+extern unsigned int  xdata raw_data_parallel[];
+extern unsigned int  xdata base_line_parallel[];
+extern unsigned char xdata Cnt_Par[];
+
 extern void Idle_IO_Init();
 extern void Idle_IORecovrey();
-extern void Idle_IOSet();
 #endif
 
 #endif

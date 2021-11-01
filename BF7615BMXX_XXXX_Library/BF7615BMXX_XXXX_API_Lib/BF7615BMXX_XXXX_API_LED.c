@@ -1,10 +1,10 @@
-#include ".\CTK_Library\Config.h"
+#include ".\BF7615BMXX_XXXX_Library\Config.h"
 
 #if(LED_SWITCH_EN == 1)
 #pragma message "编译,LED功能"
 #if (LED_SER_ARR_EN == 1)
 #pragma message "编译,LED 串行点阵功能"
-uchar code Led_ser_num1[16] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F, 0x77, 0x7C, 0x39, 0x5E, 0x79, 0x71}; //0~9,A,b,c,d,E,F
+uchar code Led_ser_num[16] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F, 0x77, 0x7C, 0x39, 0x5E, 0x79, 0x71}; //0~9,A,b,c,d,E,F
 uchar code Led_dp1 = 	0x80;
 uchar code Led_dp2 = 	0x80;
 uchar code Led_dp3 = 	0x80;
@@ -68,15 +68,10 @@ void LED_ARR_Init(void)
     LED_ARR_DUTY_SET(4);//LED行列矩阵COM通道占空比选择(0~7) (x+1)/8
 
 
-    LED_ARR_Data(0, Led_arr_num1[0]);
-    LED_ARR_Data(1, Led_arr_num1[1]);
-    LED_ARR_Data(2, Led_arr_num1[2]);
-    LED_ARR_Data(3, Led_arr_num1[3]);
-
-//				LED_ARR_Data(4,Led_arr_num1[8]);
-//				LED_ARR_Data(5,Led_arr_num1[8]);
-//				LED_ARR_Data(6,Led_arr_num1[8]);
-//				LED_ARR_Data(7,Led_arr_num1[8]);
+    LED_ARR_Data(4, Led_arr_num1[8]);
+    LED_ARR_Data(5, Led_arr_num1[8]);
+    LED_ARR_Data(6, Led_arr_num1[8]);
+    LED_ARR_Data(7, Led_arr_num1[8]);
 
 #if (LED_MODE == 0)
 #pragma message "编译,LED中断模式"
@@ -98,13 +93,13 @@ void LED_ARR_Init(void)
 
 
 /****************************************************************/
-//函数名：void LED_SER_Dis_Num2(uchar num,uchar dis_data)
+//函数名：void LED_SER_Dis_Num(uchar num,uchar dis_data)
 //功  能：LED显示函数
 //参  数：uchar num:数码管位，uchar dis_data数据
 //返回值：无
 /****************************************************************/
 
-void LED_SER_Dis_Num2(uchar num, uchar dis_data)
+void LED_SER_Dis_Num(uchar num, uchar dis_data)
 {
     if(num == 1)
     {
@@ -180,7 +175,6 @@ void LED_SER_Dis_Num2(uchar num, uchar dis_data)
 
     }
 }
-
 
 //-----------------------------------------------------------------//
 //函数名称： void LED_SER_Data(ulong led_data_h,ulong led_data_l,ulong led_width_h,ulong led_width_l)
@@ -274,10 +268,16 @@ void LED_SER_Init(void)
     LED_SER_COM_SET(0);//COM大电流选择，0为不开启，1为开启(开启后LED/LCD硬件扫描时序无效)
     LED_SER_MODE_SET(1);//1为串行点阵模式，0为行列矩阵模式；
     LED_SER_MATRIX_SET(3);//LED串行点阵矩阵选择(X*Y) 0-4*5，1-5*6，2-6*7，3-7*8,4-4*5(以PB3为起始端口)
-    LED_SER_CURRENT_SET(5);//LED驱动能力配置(0~15)，参照规格书表格(0-3.7mA),(9-43.7mA),(15-68.7mA)@LED压降2.5V
+    LED_SER_CURRENT_SET(7);//LED驱动能力配置(0~15)，参照规格书表格(0-3.7mA),(9-43.7mA),(15-68.7mA)@LED压降2.5V
     LED_SER_LED1_WIDTH_SET(0);//单个灯导通时间1配置，(x+1)*16us
-    LED_SER_LED2_WIDTH_SET(0);//单个灯导通时间2配置，(x+1)*16us
+    LED_SER_LED2_WIDTH_SET(5);//单个灯导通时间2配置，(x+1)*16us
     LED_SER_SCAN_SET(LED_MODE);//LED扫描模式选择，0为中断模式，1为循环模式
+
+
+    LED_SER_Dis_Num(1, Led_ser_num[8]);
+    LED_SER_Dis_Num(2, Led_ser_num[8]);
+    LED_SER_Dis_Num(3, Led_ser_num[8]);
+    LED_SER_Dis_Num(4, Led_ser_num[8]);
 
 
     LED_SER_Data(LED_H_Tem, LED_L_Tem); ////输入参数： ulong led_data_h,LED高24位数据，ulong led_data_l,LED低32位数据,根据应用进行显示数据初始化，电路上无连接LED对应点设置为0；
@@ -306,12 +306,14 @@ void LED_SER_Init(void)
 #if (LED_MODE == 0)
 void LED_ISR() interrupt 13
 {
+    static uchar xdata addr_bak = 0;
+    PUSH_REG_ADDR_SFR();
     LED_INT_FLAG_CLR;	  // 清除LED中断标志位
 #if (LED_SER_ARR_EN == 1)
     LED_SER_Light_Set_Int(LED_Light_H_Tem, LED_Light_L_Tem);
 #endif
-
     LED_START_SET(1);	 //LED扫描开始停止控制，0为停止扫描，1为开始扫描
+    POP_REG_ADDR_SFR();
 }
 #endif
 

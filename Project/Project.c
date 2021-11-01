@@ -60,7 +60,7 @@ void Event_Scheduled_Timer(Timers_t timer_id)
 
 
             temp = (timer_avr / timer_cnt);
-//        UART0_Send_Byte(temp);
+        UART2_Send_Byte(temp);
 
             timer_avr = 0;
             timer_cnt = 0;
@@ -78,24 +78,24 @@ void Event_Scheduled_Timer(Timers_t timer_id)
             //340 ile 350 aras? seviye 3
             //420 ile 430 aras? seviye 4
             //490 ile 510 aras? seviye 5
-            if(temp >= 15 && temp < 19)
+            if(temp >= 14 && temp < 24)
             {
                 Control.Bits.RL0 = 1;
             }
-            else if(temp >= 19 && temp <= 23)
+            else if(temp >= 24 && temp <= 34)
             {
                 Control.Bits.RL0 = 1;
                 Control.Bits.RL1 = 1;
             }
-            else if(temp > 23 && temp <= 32)
+            else if(temp > 34 && temp <= 44)
             {
                 Control.Bits.RL2 = 1;
             }
-            else if(temp > 32 && temp <= 40)
+            else if(temp > 44 && temp <= 54)
             {
                 Control.Bits.RL3 = 1;
             }
-            else if(temp > 40 && temp <= 50)
+            else if(temp > 54 && temp <= 64)
             {
                 Control.Bits.RL4 = 1;
             }
