@@ -1,0 +1,57 @@
+/****************************************************/
+BYD_MCU02D_BF7615BMXX_XXXX_V1.0.8
+2021-3-24
+1)修正IO初始化在CTK之前时，CTK初始化影响 PC4/PC5 IO方向初始化。
+“TRISC |= ((open_sns_h >> 6)  & 0xFF);”修改为“TRISC |= ((open_sns_h >> 6)  & 0x0F);TRISC |= ((open_sns_h >> 4)  & 0xC0);”
+BYD_MCU02D_BF7615BMXX_XXXX_V1.0.7
+2021-3-23
+1)修改备注“用到IAP功能时，增加读EEP函数读取rom_offset偏移地址；”
+2)修正“TRISC |= ((open_sns_h >> 4)  & 0xFF);”为“TRISC |= ((open_sns_h >> 6)  & 0xFF);”
+BYD_MCU02D_BF7615BMXX_XXXX_V1.0.6
+2021-2-18
+1)增加LVDT规避触摸按键掉电误触参考；
+2）二级总线地址寄存器，现场保护更新为在中断中静态变量；
+3）注释UART查询方式发送数据，默认开启发送中断；
+4)用到IAP功能时，增加读EEP函数读取rom_offset偏移地址；
+BYD_MCU02D_BF7615BMXX_XXXX_V1.0.5
+2021-1-6
+1)修改CTK_RB默认参数为60K,ADJUST_LINE-自适应目标线为最大分辨率计数的70%
+2)中断函数中增加PUSH_REG_ADDR_SFR,POP_REG_ADDR_SFR
+3)修改SPI_CS_SET(x)宏为SPI_CS_SET(),增加SPI_CS_CLR()宏,增加SPI发送参考函数
+2020-12-9
+1)修正XXX_API_Timer.h文件T2_IP_CLR宏定义
+2)修正“TRISC |= ((open_sns_h >> 6)  & 0xFF);”为“TRISC |= ((open_sns_h >> 4)  & 0xFF);”
+3)修正UART2_INT_IF_XX_CLR(x)、ADC_CTRL(x)定义
+4)更新CTK_VTH_SET(x)注释
+5)优化Idle计数
+BYD_MCU02D_BF7615BMXX_XXXX_V1.0.4
+2020-10-29
+1)更新Eeprom_Write_Byteb/NVR_Write_Byte函数注释；
+2)增加PF0~PF3位定义
+3)修复BF7615BMXX_XXXX_API_SPI.h文件里宏定义；
+4)优化CTK_BF7615BMXX_XXXX_Get_KEYS_Touch()函数
+BYD_MCU02D_BF7615BMXX_XXXX_V1.0.3
+20-09-17
+1)修正T2_IE_SET/CLR,T2_IP_SET/CLR宏
+2)修复Idle模式CTK无数据
+3)更新EEPROM_ERASE_TIMER_SET(X);//注释
+4)更新UART2_TRANS_EN_SET(x)//注释,增加UART2_TRANS_ENABLE()、UART2_TRANS_DISABLE()宏
+5)优化长按键判断
+6)更新ADC_VIN宏相关注释
+7)更新ADC_SEL04/05注释
+8)XXX_API_Lib目录增加XXX.API_Read_UID.c/h文件,芯片UID读取函数
+9)优化“Get_ADC_Vref”、“Get_Inner_ADC_Vol”函数增加EA开关。
+20-08-14
+1)修正"INT4_29_FUN_SET(x)"宏为“INT4_19_FUN_SET(x)”
+2)更新工和名为“BYD_MCU02D_BF7615BMXX_XXXX_V1.0.X”
+BYD_MCU02D_BF7615BMXX_XXXX_V1.0.2
+1)修复初始化语句Bug,"TRISE |= ((open_sns_h >> 14) & 0x0F);//设置为输入“。
+2)增加“Get_ADC_Vref”、“Get_Inner_ADC_Vol”函数,ADC参考电压校准值读取函数和ADC内部通道输入电压读取函数。
+BYD_MCU02D_BF7615BMXX_V1.0.1
+1)增加SFR (P2_XH)0xA0地址，使用MOVX @Ri,A指令 操作PDATA区时，P2_XH清0，建议变量不要定义在PDATA区，定义XDATA区。
+BYD_MCU02D_BF7615BMXX_V1.0.0
+1)初版。
+/****************************************************/
+/****************************************************************************************/
+说明：此项目工程为应用参考例程，实际项目根据实际项目情况进行相关参数和功能测试验证。
+/****************************************************************************************/
