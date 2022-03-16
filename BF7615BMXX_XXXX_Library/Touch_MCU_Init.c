@@ -352,7 +352,7 @@ void Default_Set_IO(void)
     SET_PE1_IO_OUT;
     SET_PE2_IO_OUT;
     SET_PE3_IO_OUT;
-    SET_PE4_IO_IN;
+    SET_PE4_IO_OUT;
     SET_PE5_IO_OUT;
     SET_PE6_IO_IN;
     SET_PE7_IO_IN;
@@ -653,7 +653,7 @@ void Function_Init(void)
 
 #ifdef Timer0_EN
 #if Timer0_EN
-     Timer0_Init(999);//定时器0初始化
+    Timer0_Init(999);//定时器0初始化
 #endif
 #endif
 
