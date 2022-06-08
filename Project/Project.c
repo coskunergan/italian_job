@@ -99,7 +99,7 @@ void Event_Scheduled_Timer(Timers_t timer_id)
             {
                 Control.Bits.RL4 = 1;
             }
-            else if(temp > 75 && (temp != 100))
+            else if(temp > 64 && (temp != 100))
             {
                 Control.Bits.RL5 = 1;
             }
