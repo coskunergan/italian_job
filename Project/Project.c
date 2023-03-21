@@ -94,6 +94,7 @@ void Event_Scheduled_Timer(Timers_t timer_id)
                     RELAY_3_L;
                     RELAY_4_H;
                 }
+                RELAY_5_L;
             }
             break;
         default:
