@@ -1,56 +1,56 @@
 #ifndef __BF7615BMXX_XXXX_API_TIMER_H__
 #define __BF7615BMXX_XXXX_API_TIMER_H__
 
-#define	Timer0_EN				1	//Timer0Ê¹ÄÜÅäÖÃ£¬		 			1:Ê¹ÄÜ±àÒë£¬0:²»Ê¹ÄÜ±àÒë
-#define	Timer1_EN				1	//Timer1Ê¹ÄÜÅäÖÃ£¬		 			1:Ê¹ÄÜ±àÒë£¬0:²»Ê¹ÄÜ±àÒë
-#define	Timer2_EN				0	//Timer2Ê¹ÄÜÅäÖÃ£¬		 			1:Ê¹ÄÜ±àÒë£¬0:²»Ê¹ÄÜ±àÒë
-#define	Timer3_EN				0	//Timer3Ê¹ÄÜÅäÖÃ£¬		 			1:Ê¹ÄÜ±àÒë£¬0:²»Ê¹ÄÜ±àÒë
+#define	Timer0_EN				1	//Timer0Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½		 			1:Ê¹ï¿½Ü±ï¿½ï¿½ë£¬0:ï¿½ï¿½Ê¹ï¿½Ü±ï¿½ï¿½ï¿½
+#define	Timer1_EN				1	//Timer1Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½		 			1:Ê¹ï¿½Ü±ï¿½ï¿½ë£¬0:ï¿½ï¿½Ê¹ï¿½Ü±ï¿½ï¿½ï¿½
+#define	Timer2_EN				0	//Timer2Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½		 			1:Ê¹ï¿½Ü±ï¿½ï¿½ë£¬0:ï¿½ï¿½Ê¹ï¿½Ü±ï¿½ï¿½ï¿½
+#define	Timer3_EN				0	//Timer3Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½		 			1:Ê¹ï¿½Ü±ï¿½ï¿½ë£¬0:ï¿½ï¿½Ê¹ï¿½Ü±ï¿½ï¿½ï¿½
 
-#define T0_IE_SET  IEN0 |= 0x02//¿ªTimer0ÖĞ¶ÏÊ¹ÄÜ 
-#define T0_IE_CLR  IEN0 &= ~0x02//¹ØTimer0ÖĞ¶ÏÊ¹ÄÜ
-#define T0_IP_SET  IPL0 |= 0x02//ÉèÖÃTimer0ÖĞ¶ÏÓÅ¼¶Îª¸ß
-#define T0_IP_CLR  IPL0 &= ~0X02//ÉèÖÃTimer0ÖĞ¶ÏÓÅ¼¶ÎªµÍ
-#define T0_CT_MODE(x)  {TMOD &= ~(0x08);TMOD |= (0x08&(x<<3));}//Timer0¶¨Ê±/¼ÆÊıÄ£Ê½Ñ¡Ôñ0Îª¶¨Ê±Ä£Ê½£¬1Îª¼ÆÊıÄ£Ê½
-#define T0_MODE_SET(x) {TMOD &= ~(0x03);TMOD |= (0x03&(x<<0));}//Timer0¶¨Ê±Ä£Ê½Ñ¡Ôñ£º0£º13bit¶¨Ê±»ò¼ÆÊıÄ£Ê½£¬1£º16bit¶¨Ê±»ò10bit¼ÆÊıÄ£Ê½£¬2£º8bitÖØÔØ¶¨Ê±»ò¼ÆÊıÄ£Ê½£¬3£º8bit¶¨Ê±»ò¼ÆÊıºÍ8bit¶¨Ê±Ä£Ê½ tiemr0_clk=(1/12)*sys_clk
-#define T0_INT_FLAG_CLR TCON  &= ~0X20//Çå³ıTimer0ÖĞ¶Ï±êÖ¾
-#define T0_RUN TCON |= 0X10// 1Îª¿ªÆôTimer0
+#define T0_IE_SET  IEN0 |= 0x02//ï¿½ï¿½Timer0ï¿½Ğ¶ï¿½Ê¹ï¿½ï¿½ 
+#define T0_IE_CLR  IEN0 &= ~0x02//ï¿½ï¿½Timer0ï¿½Ğ¶ï¿½Ê¹ï¿½ï¿½
+#define T0_IP_SET  IPL0 |= 0x02//ï¿½ï¿½ï¿½ï¿½Timer0ï¿½Ğ¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define T0_IP_CLR  IPL0 &= ~0X02//ï¿½ï¿½ï¿½ï¿½Timer0ï¿½Ğ¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define T0_CT_MODE(x)  {TMOD &= ~(0x08);TMOD |= (0x08&(x<<3));}//Timer0ï¿½ï¿½Ê±/ï¿½ï¿½ï¿½ï¿½Ä£Ê½Ñ¡ï¿½ï¿½0Îªï¿½ï¿½Ê±Ä£Ê½ï¿½ï¿½1Îªï¿½ï¿½ï¿½ï¿½Ä£Ê½
+#define T0_MODE_SET(x) {TMOD &= ~(0x03);TMOD |= (0x03&(x<<0));}//Timer0ï¿½ï¿½Ê±Ä£Ê½Ñ¡ï¿½ï¿½0ï¿½ï¿½13bitï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½1ï¿½ï¿½16bitï¿½ï¿½Ê±ï¿½ï¿½10bitï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½2ï¿½ï¿½8bitï¿½ï¿½ï¿½Ø¶ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½3ï¿½ï¿½8bitï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½8bitï¿½ï¿½Ê±Ä£Ê½ tiemr0_clk=(1/12)*sys_clk
+#define T0_INT_FLAG_CLR TCON  &= ~0X20//ï¿½ï¿½ï¿½Timer0ï¿½Ğ¶Ï±ï¿½Ö¾
+#define T0_RUN TCON |= 0X10// 1Îªï¿½ï¿½ï¿½ï¿½Timer0
 #define T0_STOP TCON &= ~0X10//0ÎªÍ£Ö¹Timer0
 
-#define T1_IE_SET  IEN0 |= 0x08//¿ªTimer1ÖĞ¶ÏÊ¹ÄÜ 
-#define T1_IE_CLR  IEN0 &= ~0x08//¹ØTimer1ÖĞ¶ÏÊ¹ÄÜ
-#define T1_IP_SET  IPL0  |= 0x08//ÉèÖÃTimer1ÖĞ¶ÏÓÅ¼¶Îª¸ß
-#define T1_IP_CLR  IPL0 &= ~0X08//ÉèÖÃTimer1ÖĞ¶ÏÓÅ¼¶ÎªµÍ
-#define T1_CT_MODE(x)  {TMOD &= ~(0x80);TMOD |= (0x80&(x<<7));}//Timer1¶¨Ê±/¼ÆÊıÄ£Ê½Ñ¡Ôñ0Îª¶¨Ê±Ä£Ê½£¬1Îª¼ÆÊıÄ£Ê½
-#define T1_MODE_SET(x) {TMOD &= ~(0x30);TMOD |= (0x30&(x<<4));}//Timer1¶¨Ê±Ä£Ê½Ñ¡Ôñ£º0£º13bit¶¨Ê±»ò¼ÆÊıÄ£Ê½£¬1£º16bit¶¨Ê±»ò¼ÆÊıÄ£Ê½£¬2£º8bitÖØÔØ¶¨Ê±»ò¼ÆÊıÄ£Ê½£¬ tiemr1_clk=(1/12)*sys_clk
-#define T1_INT_FLAG_CLR TCON &= ~0X80//Çå³ıTimer1ÖĞ¶Ï±êÖ¾
-#define T1_RUN TCON |= 0X40//1Îª¿ªÆô Timer1
+#define T1_IE_SET  IEN0 |= 0x08//ï¿½ï¿½Timer1ï¿½Ğ¶ï¿½Ê¹ï¿½ï¿½ 
+#define T1_IE_CLR  IEN0 &= ~0x08//ï¿½ï¿½Timer1ï¿½Ğ¶ï¿½Ê¹ï¿½ï¿½
+#define T1_IP_SET  IPL0  |= 0x08//ï¿½ï¿½ï¿½ï¿½Timer1ï¿½Ğ¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define T1_IP_CLR  IPL0 &= ~0X08//ï¿½ï¿½ï¿½ï¿½Timer1ï¿½Ğ¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define T1_CT_MODE(x)  {TMOD &= ~(0x80);TMOD |= (0x80&(x<<7));}//Timer1ï¿½ï¿½Ê±/ï¿½ï¿½ï¿½ï¿½Ä£Ê½Ñ¡ï¿½ï¿½0Îªï¿½ï¿½Ê±Ä£Ê½ï¿½ï¿½1Îªï¿½ï¿½ï¿½ï¿½Ä£Ê½
+#define T1_MODE_SET(x) {TMOD &= ~(0x30);TMOD |= (0x30&(x<<4));}//Timer1ï¿½ï¿½Ê±Ä£Ê½Ñ¡ï¿½ï¿½0ï¿½ï¿½13bitï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½1ï¿½ï¿½16bitï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½2ï¿½ï¿½8bitï¿½ï¿½ï¿½Ø¶ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½ tiemr1_clk=(1/12)*sys_clk
+#define T1_INT_FLAG_CLR TCON &= ~0X80//ï¿½ï¿½ï¿½Timer1ï¿½Ğ¶Ï±ï¿½Ö¾
+#define T1_RUN TCON |= 0X40//1Îªï¿½ï¿½ï¿½ï¿½ Timer1
 #define T1_STOP TCON &= ~0X40//0ÎªÍ£Ö¹Timer1
 
 #define T2_MODE 0x02
 #define T2_SART 0x02
 #define T2_CLK  0x04
 
-#define T2_CLK_SET(x) {TIMER2_CFG &= ~(0x04);TIMER2_CFG |= (0x04&(x<<2));}//Timer2¶¨Ê±Ê±ÖÓÑ¡Ôñ£º0£ºÄÚ²¿RC32.7KHz£¬1£ºÍâ²¿¾§Õñ32768Hz
-#define T2_XTAL_SET(x) {REG_ADDR = 0x2D;REG_DATA &= ~(0x10);REG_DATA |= (0x10&(x<<4));}//Timer2 Íâ²¿¾§Õñ¿ª¹Ø,1Îª¹Ø£¬0Îª¿ª
-#define T2_IE_SET IEN1 |= 0x80//¿ªTimer2ÖĞ¶ÏÊ¹ÄÜ 
-#define T2_IE_CLR IEN1 &= ~0x80//¹ØTimer2ÖĞ¶ÏÊ¹ÄÜ
-#define T2_IP_SET IPL1 |= 0x80//ÉèÖÃTimer2ÖĞ¶ÏÓÅ¼¶Îª¸ß
-#define T2_IP_CLR IPL1 &= ~0x80//ÉèÖÃTimer2ÖĞ¶ÏÓÅ¼¶ÎªµÍ
-#define T2_MODE_SET(x) 		 {TIMER2_CFG &= ~(0x02);TIMER2_CFG |= (0x02&(x<<1));}//Timer2¶¨Ê±Ä£Ê½Ñ¡Ôñ£º0£ºÊÖ¶¯ÖØÔØÄ£Ê½£¬1£º1×Ô¶¯ÖØÔØÄ£Ê½
-#define T2_CNT_MODE_SET(x) {TIMER2_CFG &= ~(0x08);TIMER2_CFG |= (0x08&(x<<3));}//Timer2¶¨Ê±²½½øÄ£Ê½Ñ¡Ôñ£º0£ºÒ»¸öÊ±ÖÓ²½½ø£¬1£º65536¸öÊ±ÖÓ²½½ø
-#define T2_INT_FLAG_CLR IRCON1 &= ~0x80;INT_PE_STAT = ~0x08//Çå³ıTimer2ÖĞ¶Ï±êÖ¾
-#define T2_RUN  TIMER2_CFG |= 0X01//1Îª¿ªÆôTimer2
+#define T2_CLK_SET(x) {TIMER2_CFG &= ~(0x04);TIMER2_CFG |= (0x04&(x<<2));}//Timer2ï¿½ï¿½Ê±Ê±ï¿½ï¿½Ñ¡ï¿½ï¿½0ï¿½ï¿½ï¿½Ú²ï¿½RC32.7KHzï¿½ï¿½1ï¿½ï¿½ï¿½â²¿ï¿½ï¿½ï¿½ï¿½32768Hz
+#define T2_XTAL_SET(x) {REG_ADDR = 0x2D;REG_DATA &= ~(0x10);REG_DATA |= (0x10&(x<<4));}//Timer2 ï¿½â²¿ï¿½ï¿½ï¿½ñ¿ª¹ï¿½,1Îªï¿½Ø£ï¿½0Îªï¿½ï¿½
+#define T2_IE_SET IEN1 |= 0x80//ï¿½ï¿½Timer2ï¿½Ğ¶ï¿½Ê¹ï¿½ï¿½ 
+#define T2_IE_CLR IEN1 &= ~0x80//ï¿½ï¿½Timer2ï¿½Ğ¶ï¿½Ê¹ï¿½ï¿½
+#define T2_IP_SET IPL1 |= 0x80//ï¿½ï¿½ï¿½ï¿½Timer2ï¿½Ğ¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define T2_IP_CLR IPL1 &= ~0x80//ï¿½ï¿½ï¿½ï¿½Timer2ï¿½Ğ¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define T2_MODE_SET(x) 		 {TIMER2_CFG &= ~(0x02);TIMER2_CFG |= (0x02&(x<<1));}//Timer2ï¿½ï¿½Ê±Ä£Ê½Ñ¡ï¿½ï¿½0ï¿½ï¿½ï¿½Ö¶ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½1ï¿½ï¿½1ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½
+#define T2_CNT_MODE_SET(x) {TIMER2_CFG &= ~(0x08);TIMER2_CFG |= (0x08&(x<<3));}//Timer2ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½Ä£Ê½Ñ¡ï¿½ï¿½0ï¿½ï¿½Ò»ï¿½ï¿½Ê±ï¿½Ó²ï¿½ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½65536ï¿½ï¿½Ê±ï¿½Ó²ï¿½ï¿½ï¿½
+#define T2_INT_FLAG_CLR IRCON1 &= ~0x80;INT_PE_STAT = ~0x08//ï¿½ï¿½ï¿½Timer2ï¿½Ğ¶Ï±ï¿½Ö¾
+#define T2_RUN  TIMER2_CFG |= 0X01//1Îªï¿½ï¿½ï¿½ï¿½Timer2
 #define T2_STOP TIMER2_CFG &= ~0X01//0ÎªÍ£Ö¹Timer2
 
 
-#define T3_CLK_DIV_SET(x) {TIMER3_CFG &= ~(0x04);TIMER3_CFG |= (0x04&(x<<2));}//Timer3¶¨Ê±Ê±ÖÓ·ÖÆµÑ¡Ôñ£º0£º24MHz/12£¬1£º24MHz/4
-#define T3_IE_SET IEN2 |= 0x10//¿ªTimer3ÖĞ¶ÏÊ¹ÄÜ 
-#define T3_IE_CLR IEN2 &= ~0x10//¹ØTimer3ÖĞ¶ÏÊ¹ÄÜ
-#define T3_IP_SET IPL2 |= 0x10//ÉèÖÃTimer3ÖĞ¶ÏÓÅ¼¶Îª¸ß
-#define T3_IP_CLR IPL2 &= ~0X10//ÉèÖÃTimer3ÖĞ¶ÏÓÅ¼¶ÎªµÍ
-#define T3_MODE_SET(x) {TIMER3_CFG &= ~(0x02);TIMER3_CFG |= (0x02&(x<<1));}//Timer3¶¨Ê±Ä£Ê½Ñ¡Ôñ£º0£ºÊÖ¶¯ÖØÔØÄ£Ê½£¬1£º1×Ô¶¯ÖØÔØÄ£Ê½
-#define T3_INT_FLAG_CLR IRCON2 &= ~0x10//Çå³ıTimer3ÖĞ¶Ï±êÖ¾
-#define T3_RUN  TIMER3_CFG |= 0X01//1Îª¿ªÆôTimer3
+#define T3_CLK_DIV_SET(x) {TIMER3_CFG &= ~(0x04);TIMER3_CFG |= (0x04&(x<<2));}//Timer3ï¿½ï¿½Ê±Ê±ï¿½Ó·ï¿½ÆµÑ¡ï¿½ï¿½0ï¿½ï¿½24MHz/12ï¿½ï¿½1ï¿½ï¿½24MHz/4
+#define T3_IE_SET IEN2 |= 0x10//ï¿½ï¿½Timer3ï¿½Ğ¶ï¿½Ê¹ï¿½ï¿½ 
+#define T3_IE_CLR IEN2 &= ~0x10//ï¿½ï¿½Timer3ï¿½Ğ¶ï¿½Ê¹ï¿½ï¿½
+#define T3_IP_SET IPL2 |= 0x10//ï¿½ï¿½ï¿½ï¿½Timer3ï¿½Ğ¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define T3_IP_CLR IPL2 &= ~0X10//ï¿½ï¿½ï¿½ï¿½Timer3ï¿½Ğ¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define T3_MODE_SET(x) {TIMER3_CFG &= ~(0x02);TIMER3_CFG |= (0x02&(x<<1));}//Timer3ï¿½ï¿½Ê±Ä£Ê½Ñ¡ï¿½ï¿½0ï¿½ï¿½ï¿½Ö¶ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½1ï¿½ï¿½1ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½
+#define T3_INT_FLAG_CLR IRCON2 &= ~0x10//ï¿½ï¿½ï¿½Timer3ï¿½Ğ¶Ï±ï¿½Ö¾
+#define T3_RUN  TIMER3_CFG |= 0X01//1Îªï¿½ï¿½ï¿½ï¿½Timer3
 #define T3_STOP TIMER3_CFG &= ~0X01//0ÎªÍ£Ö¹Timer3
 
 #if Timer0_EN

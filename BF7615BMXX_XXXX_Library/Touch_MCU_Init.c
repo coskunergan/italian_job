@@ -1,11 +1,11 @@
 #include ".\BF7615BMXX_XXXX_Library\Config.h"
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void CFG_Check(void)
-//º¯Êý¹¦ÄÜ£º ÅäÖÃ×Ö¶Ô±ÈÅÐ¶Ï(¶ÔÓ¦MCU02Ð¾Æ¬)
-//ÊäÈë²ÎÊý£º ÎÞ
-//Êä³ö²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void CFG_Check(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶Ô±ï¿½ï¿½Ð¶ï¿½(ï¿½ï¿½Ó¦MCU02Ð¾Æ¬)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 
 void CFG_Check(void)
@@ -14,7 +14,7 @@ void CFG_Check(void)
     unsigned char code add_cfg_Bit[14] = {0x0E, 0xFF, 0x3F, 0xFF, 0x3F, 0xFF, 0x3F, 0x1F, 0x7E, 0xFF, 0xFF, 0xFF, 0x7F, 0x07};
     unsigned int code cfg_addr[14] = {0x81FF, 0x41FF, 0x41FD, 0x41FB, 0x41F9, 0x41F7, 0x41F5, 0x41F3, 0x41F1, 0x41EF, 0x81FE, 0x81FD, 0x41ED, 0x41EB};
 
-    EA = 0;//¹Ø×ÜÖÐ¶Ï
+    EA = 0;//ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
     for(i = 0; i < 14; i++)
     {
         SPROG_CMD = 0x88;
@@ -38,20 +38,20 @@ void CFG_Check(void)
     SPROG_ADDR_H = 0;
     SPROG_ADDR_L = 0;
 
-    P2_XH = 0;//Ê¹ÓÃMOVX ²Ù×÷PDATAÇøÊ±£¬P2_XHÇå0
-    EA = 1;//¿ª×ÜÖÐ¶Ï
+    P2_XH = 0;//Ê¹ï¿½ï¿½MOVX ï¿½ï¿½ï¿½ï¿½PDATAï¿½ï¿½Ê±ï¿½ï¿½P2_XHï¿½ï¿½0
+    EA = 1;//ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
 }
 
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void Delay_Us(uint us)
-//º¯Êý¹¦ÄÜ£º ÑÓÊ±Îª¼¸us
-//ÊäÈë²ÎÊý£º us
-//Êä³ö²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void Delay_Us(uint us)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ ï¿½ï¿½Ê±Îªï¿½ï¿½us
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ us
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 #if(DELAY_US_EN == 1)
-#pragma message "±àÒë£¬void Delay_Us(uint us)"
+#pragma message "ï¿½ï¿½ï¿½ë£¬void Delay_Us(uint us)"
 void Delay_Us(uint us)//1--2.38us@12MHz;10-11.8us@12MHz;100-106us@12MHz;1000-1.045ms
 {
     for(; us > 0; us--)
@@ -62,34 +62,34 @@ void Delay_Us(uint us)//1--2.38us@12MHz;10-11.8us@12MHz;100-106us@12MHz;1000-1.0
 
 #endif
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void Set_Sys_Clk(void)
-//º¯Êý¹¦ÄÜ£º ÏµÍ³Ê±ÖÓÉèÖÃ
-//ÊäÈë²ÎÊý£º ÎÞ
-//Êä³ö²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void Set_Sys_Clk(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ ÏµÍ³Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 void Set_Sys_Clk(void)
 {
     SYS_CLK_SET(SYS_CLK);//(0--12Mhz,1--08Mhz,2--04Mhz,3--01Mhz)
-    SYS_CLK_ON_OFF(0);//0Îª¿ªÏµÍ³Ê±ÖÓ£¬1Îª¹ØÏµÍ³Ê±ÖÓ
+    SYS_CLK_ON_OFF(0);//0Îªï¿½ï¿½ÏµÍ³Ê±ï¿½Ó£ï¿½1Îªï¿½ï¿½ÏµÍ³Ê±ï¿½ï¿½
 }
 
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void Pow_Delay(uint t)
-//º¯Êý¹¦ÄÜ£º ÉÏµçÑÓÊ±º¯Êý
-//ÊäÈë²ÎÊý£º t
-//Êä³ö²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void Pow_Delay(uint t)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ ï¿½Ïµï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ t
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 
 #if(POW_UP_DELAY == 1)
-#pragma message "±àÒë£¬void Pow_Up_Delay(uint ms)º¯Êý"
+#pragma message "ï¿½ï¿½ï¿½ë£¬void Pow_Up_Delay(uint ms)ï¿½ï¿½ï¿½ï¿½"
 void Pow_Up_Delay(uint ms)//1--1ms@12MHz;10-10.05ms@12MHz;100-100ms@12MHz;1000-1000ms
 {
     uint a = 954, b = ms;
 #if(SWITCH_TRACEMODE == 0)
-#pragma message "¹¤×÷Ä£Ê½£¬¿ªÆôÉÏµçÑÓÊ±"
+#pragma message "ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ïµï¿½ï¿½ï¿½Ê±"
     for(b = ms; b > 0; b--)
     {
         for(a = 954; a > 0; a--)
@@ -102,16 +102,16 @@ void Pow_Up_Delay(uint ms)//1--1ms@12MHz;10-10.05ms@12MHz;100-100ms@12MHz;1000-1
 #endif
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void Delay_Ms(uint t)
-//º¯Êý¹¦ÄÜ£º msÑÓÊ±º¯Êý
-//ÊäÈë²ÎÊý£º t
-//Êä³ö²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void Delay_Ms(uint t)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ msï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ t
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 
 #if ((DELAY_MS_EN == 1))
 
-#pragma message "±àÒë£¬void Delay_Ms(uint ms)º¯Êý"
+#pragma message "ï¿½ï¿½ï¿½ë£¬void Delay_Ms(uint ms)ï¿½ï¿½ï¿½ï¿½"
 void Delay_Ms(uint ms)//1--1ms@12MHz;10-10.05ms@12MHz;100-100ms@12MHz;1000-1000ms
 {
     uint a = 954, b = ms;
@@ -128,22 +128,22 @@ void Delay_Ms(uint ms)//1--1ms@12MHz;10-10.05ms@12MHz;100-100ms@12MHz;1000-1000m
 
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void WDT_Init(void)
-//º¯Êý¹¦ÄÜ£º ¿´ÃÅ¹·³õÊ¼»¯
-//ÊäÈë²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void WDT_Init(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ ï¿½ï¿½ï¿½Å¹ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 void WDT_Init(void)
 {
 #if CHIP_BF7615BMXX_XXXX
 
-    EA = 0;//¹Ø×ÜÖÐ¶Ï£»
-    WDT_IP_CLR;//ÉèÖÃWDTÖÐ¶ÏÓÅ¼¶ÎªµÍ£¬¸ù¾ÝÊµ¼ÊÓ¦ÔËÉèÖÃÓÅÏÈ¼¶
-    WDT_INT_FLAG_CLR;//Çå³ý¿´ÃÅ¹·ÖÐ¶Ï±êÖ¾
-    WDT_ON_OFF(0);//½öµÈÓÚ0x55Ê±¹Ø±Õ¿´ÃÅ¹·
-    WDT_CTRL = 7;//ÉèÖÃWDTÒç³öÊ±¼ä(0~15--18ms~2.304S)7--2.304S
-    WDT_IE_SET;	//¿ªWDTÖÐ¶ÏÊ¹ÄÜ
-    EA = 1;//¿ª×ÜÖÐ¶Ï
+    EA = 0;//ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶Ï£ï¿½
+    WDT_IP_CLR;//ï¿½ï¿½ï¿½ï¿½WDTï¿½Ð¶ï¿½ï¿½Å¼ï¿½Îªï¿½Í£ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¼ï¿½
+    WDT_INT_FLAG_CLR;//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å¹ï¿½ï¿½Ð¶Ï±ï¿½Ö¾
+    WDT_ON_OFF(0);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½0x55Ê±ï¿½Ø±Õ¿ï¿½ï¿½Å¹ï¿½
+    WDT_CTRL = 7;//ï¿½ï¿½ï¿½ï¿½WDTï¿½ï¿½ï¿½Ê±ï¿½ï¿½(0~15--18ms~2.304S)7--2.304S
+    WDT_IE_SET;	//ï¿½ï¿½WDTï¿½Ð¶ï¿½Ê¹ï¿½ï¿½
+    EA = 1;//ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
 
 #endif
 }
@@ -152,10 +152,10 @@ void WDT_Init(void)
 
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void CTK_Init(void)
-//º¯Êý¹¦ÄÜ£º CTK³õÊ¼»¯
-//ÊäÈë²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void CTK_Init(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ CTKï¿½ï¿½Ê¼ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 
 void CTK_Init(void)
@@ -163,8 +163,8 @@ void CTK_Init(void)
 #if SNS_NUM
 #if CHIP_BF7615BMXX_XXXX
 
-    EA = 0;	//¹Ø×ÜÖÐ¶Ï
-    //ÉèÖÃCTKÉ¨Ãè²ÎÊý¼°»ùÏß¸üÐÂ²ÎÊý
+    EA = 0;	//ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
+    //ï¿½ï¿½ï¿½ï¿½CTKÉ¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¸ï¿½ï¿½Â²ï¿½ï¿½ï¿½
     CTK_Set_Para();
 
     TRISB |= ((open_sns_l << 2)  & 0xFC);
@@ -172,13 +172,13 @@ void CTK_Init(void)
     TRISE |= ((open_sns_l >> 4)  & 0xF0);
     TRISF |= ((open_sns_l >> 12) & 0xFF);
     TRISG |= ((open_sns_l >> 20) & 0x0F);
-    TRISH |= ((open_sns_l >> 24) & 0xFF);//ÉèÖÃÎªÊäÈë
+    TRISH |= ((open_sns_l >> 24) & 0xFF);//ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½
 
     TRISA |= ((open_sns_h << 0)  & 0x0F);
     TRISB |= ((open_sns_h >> 4)  & 0x03);
     TRISC |= ((open_sns_h >> 6)  & 0x0F);
     TRISC |= ((open_sns_h >> 4)  & 0xC0);
-    TRISE |= ((open_sns_h >> 12) & 0x0F);//ÉèÖÃÎªÊäÈë
+    TRISE |= ((open_sns_h >> 12) & 0x0F);//ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½
 
 
     REG_ADDR = 0x26;
@@ -188,32 +188,32 @@ void CTK_Init(void)
     REG_ADDR = 0x28;
     REG_DATA |= ((open_sns_l >> 16) & 0xFF);
     REG_ADDR = 0x29;
-    REG_DATA |= ((open_sns_l >> 24) & 0xFF); //ÅäÖÃIOÓëSNS¹¦ÄÜ
+    REG_DATA |= ((open_sns_l >> 24) & 0xFF); //ï¿½ï¿½ï¿½ï¿½IOï¿½ï¿½SNSï¿½ï¿½ï¿½ï¿½
 
     REG_ADDR = 0x51;
     REG_DATA |= ((open_sns_h) & 0xFF);
     REG_ADDR = 0x52;
-    REG_DATA |= ((open_sns_h >> 8) & 0xFF); //ÅäÖÃIOÓëSNS¹¦ÄÜ
+    REG_DATA |= ((open_sns_h >> 8) & 0xFF); //ï¿½ï¿½ï¿½ï¿½IOï¿½ï¿½SNSï¿½ï¿½ï¿½ï¿½
 
-    CTK_PRS_SW_SET(0);					//Ç°¶Ë³ä·Åµç¿ª¹Ø,1Îª¹Ø£¬0Îª¿ª
-    CTK_LP_EN_SET(0);						//1£ºCTKÄ£¿éµÍ¹¦ºÄ;0£ºCTKÄ£¿éÕý³£Ä£Ê½
-    CTK_RESO_SET(CTK_RESO);   	//0~7 CTKµçÈÝÉ¨Ãè·Ö±æÂÊ£¬¼ÆÊýÆ÷Î»Êý£º(CFG_CTK_RESOLUTION+9)Î»¡£
-    CTK_PRS_SET(CTK_PRS); 			//PRS(³ä·ÅµçÆµÂÊ) = 96/2/(x+8)£»x = 61Ê±£¬PRS(³ä·ÅµçÆµÂÊ) = 400K£»x = 62/63£¬PRS(³ä·ÅµçÆµÂÊ) = (1~1.5~3)MHz¡£
-    CTK_DS_SET(CTK_DS); 				//¼ì²âËÙ¶È0:24MHz,1:12MHz,2:6MHz,3:4MHz
-    CTK_PAR_SET(Mode); 					//0Îªµ¥Í¨µÀÄ£Ê½£¬1Îª¶àÍ¨µÀ²¢ÁªÄ£Ê½
-    CTK_RB_SET(CTK_RB);					//Ñ¡ÔñRBµç×è´óÐ¡0:20K,1:40K,2:60K,3:80K,4:150K,5:200K,6:250K,7:300K¡£
-    CTK_VTH_SET(CTK_REF);				//0~7 ²Î¿¼µçÑ¹(0:1.79V),(1:2.14V),(2:2.47V),(3:2.81V),(4:3.18V),(5:3.48V),(6:3.86V),(7:4.19V);//×¢£ºVCC-CTK_REF>0.5V
-    CTK_BF7615BMXX_XXXX_Set_Para(pull_i_value[0]);			//ÉèÖÃµçÁ÷Ô´¼¶Êý
-    CTK_PRE_CH_SET(1);					//Ô¤³äµçÊ±¼ä£º0Îª20us,1Îª40us
-    CTK_PRE_DISCH_SET(1);				//Ô¤·ÅµçÊ±¼ä£º0Îª2us,1Îª10us
-    CTK_STOP;										//Í£Ö¹É¨Ãè
-    CTK_PD_SET(0);							//¿ªÆôCTK
+    CTK_PRS_SW_SET(0);					//Ç°ï¿½Ë³ï¿½Åµç¿ªï¿½ï¿½,1Îªï¿½Ø£ï¿½0Îªï¿½ï¿½
+    CTK_LP_EN_SET(0);						//1ï¿½ï¿½CTKÄ£ï¿½ï¿½Í¹ï¿½ï¿½ï¿½;0ï¿½ï¿½CTKÄ£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½
+    CTK_RESO_SET(CTK_RESO);   	//0~7 CTKï¿½ï¿½ï¿½ï¿½É¨ï¿½ï¿½Ö±ï¿½ï¿½Ê£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½(CFG_CTK_RESOLUTION+9)Î»ï¿½ï¿½
+    CTK_PRS_SET(CTK_PRS); 			//PRS(ï¿½ï¿½Åµï¿½Æµï¿½ï¿½) = 96/2/(x+8)ï¿½ï¿½x = 61Ê±ï¿½ï¿½PRS(ï¿½ï¿½Åµï¿½Æµï¿½ï¿½) = 400Kï¿½ï¿½x = 62/63ï¿½ï¿½PRS(ï¿½ï¿½Åµï¿½Æµï¿½ï¿½) = (1~1.5~3)MHzï¿½ï¿½
+    CTK_DS_SET(CTK_DS); 				//ï¿½ï¿½ï¿½ï¿½Ù¶ï¿½0:24MHz,1:12MHz,2:6MHz,3:4MHz
+    CTK_PAR_SET(Mode); 					//0Îªï¿½ï¿½Í¨ï¿½ï¿½Ä£Ê½ï¿½ï¿½1Îªï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½
+    CTK_RB_SET(CTK_RB);					//Ñ¡ï¿½ï¿½RBï¿½ï¿½ï¿½ï¿½ï¿½Ð¡0:20K,1:40K,2:60K,3:80K,4:150K,5:200K,6:250K,7:300Kï¿½ï¿½
+    CTK_VTH_SET(CTK_REF);				//0~7 ï¿½Î¿ï¿½ï¿½ï¿½Ñ¹(0:1.79V),(1:2.14V),(2:2.47V),(3:2.81V),(4:3.18V),(5:3.48V),(6:3.86V),(7:4.19V);//×¢ï¿½ï¿½VCC-CTK_REF>0.5V
+    CTK_BF7615BMXX_XXXX_Set_Para(pull_i_value[0]);			//ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½
+    CTK_PRE_CH_SET(1);					//Ô¤ï¿½ï¿½ï¿½Ê±ï¿½ä£º0Îª20us,1Îª40us
+    CTK_PRE_DISCH_SET(1);				//Ô¤ï¿½Åµï¿½Ê±ï¿½ä£º0Îª2us,1Îª10us
+    CTK_STOP;										//Í£Ö¹É¨ï¿½ï¿½
+    CTK_PD_SET(0);							//ï¿½ï¿½ï¿½ï¿½CTK
 
     CTK_ADDR_SET(sensor_open[0]);
-    CTK_IP_CLR;//CTKÖÐÓÅÏÈ¼¶
+    CTK_IP_CLR;//CTKï¿½ï¿½ï¿½ï¿½ï¿½È¼ï¿½
     CTK_IE_SET;
     CTK_START;
-    EA = 1;											//¿ª×ÜÖÐ¶Ï
+    EA = 1;											//ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
 
 #endif
 #endif
@@ -222,19 +222,19 @@ void CTK_Init(void)
 
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void Init_IO(void)
-//º¯Êý¹¦ÄÜ£º IO¿Ú³õÊ¼»¯,½«Ã»ÓÐÓÃµ½µÄ»òÐü¿ÕµÄIO¿Ú£¬ÉèÖÃÎªIOÊä³öÎªµÍ
-//ÊäÈë²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void Init_IO(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ IOï¿½Ú³ï¿½Ê¼ï¿½ï¿½,ï¿½ï¿½Ã»ï¿½ï¿½ï¿½Ãµï¿½ï¿½Ä»ï¿½ï¿½ï¿½ï¿½Õµï¿½IOï¿½Ú£ï¿½ï¿½ï¿½ï¿½ï¿½ÎªIOï¿½ï¿½ï¿½Îªï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 void Init_IO(void)
 {
 #if (TRACEMODE == FALSE)
 
 #if CHIP_BF7615BMXX_XXXX
-    //IO¿Ú³õ»¯
-    //Àý:SET_PB0_IO_OUT;
-    //Àý:SET_PB0_H;
+    //IOï¿½Ú³ï¿½ï¿½ï¿½
+    //ï¿½ï¿½:SET_PB0_IO_OUT;
+    //ï¿½ï¿½:SET_PB0_H;
 #endif
 
 #endif
@@ -246,18 +246,18 @@ void Init_IO(void)
 }
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void Default_Set_IO(void)
-//º¯Êý¹¦ÄÜ£º Ä¬ÈÏIO¿ÚÉèÖÃ
-//ÊäÈë²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void Default_Set_IO(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ Ä¬ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 void Default_Set_IO(void)
 {
 #if CHIP_BF7615BMXX_XXXX
-    //ÉèÖÃÎªÊä³ö£»
-    //ÉèÖÃÎªÉÏÀ­²»Ê¹ÄÜ;
-    //Ä¬ÈÏPC4/PC5/PE4/PE5¿Ú¿ªÂ©²»Ê¹ÄÜ£»
-    //ÉèÖÃÎªÊä³öµÍ
+    //ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½
+    //ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½;
+    //Ä¬ï¿½ï¿½PC4/PC5/PE4/PE5ï¿½Ú¿ï¿½Â©ï¿½ï¿½Ê¹ï¿½Ü£ï¿½
+    //ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½
     EA = 0;
 
     SET_PA0_PU_OFF;
@@ -417,10 +417,10 @@ void Default_Set_IO(void)
 }
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void Trace_Mode_Init(void)
-//º¯Êý¹¦ÄÜ£º µ÷ÊÔÄ£Ê½³õÊ¼»¯
-//ÊäÈë²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void Trace_Mode_Init(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½Ê¼ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 
 void Trace_Mode_Init(void)
@@ -438,10 +438,10 @@ void Trace_Mode_Init(void)
 
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void Function_Init(void)
-//º¯Êý¹¦ÄÜ£º ¹¦ÄÜÄ£¿é³õÊ¼»¯
-//ÊäÈë²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void Function_Init(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü£ï¿½ ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 void Function_Init(void)
 {
@@ -456,138 +456,138 @@ void Function_Init(void)
 
 #ifdef Timer0_EN
 #if Timer0_EN
-    Timer0_Init(999);//¶¨Ê±Æ÷0³õÊ¼»¯
+    Timer0_Init(999);//ï¿½ï¿½Ê±ï¿½ï¿½0ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef UART0_EN
 #if(UART0_EN == 1)
-    UART0_Init();//UART0_³õÊ¼»¯
+    UART0_Init();//UART0_ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef UART1_EN
 #if(UART1_EN == 1)
-    UART1_Init();//UART1_³õÊ¼»¯
+    UART1_Init();//UART1_ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef UART2_EN
 #if(UART2_EN == 1)
-    UART2_Init();//UART2_³õÊ¼»¯
+    UART2_Init();//UART2_ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef IDLE_MODE
 #if IDLE_MODE
-    Idle_Wake_Up_Init(3000, 7); //ÐèÒªÉèÖÃIdle_IO_Init()¼°Idle_IORecovrey()º¯Êý
+    Idle_Wake_Up_Init(3000, 7); //ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½Idle_IO_Init()ï¿½ï¿½Idle_IORecovrey()ï¿½ï¿½ï¿½ï¿½
 #endif
 #endif
 
 #ifdef Timer1_EN
 #if ((Timer1_EN == 1))
-    Timer1_Init(1000);//¶¨Ê±Æ÷1³õÊ¼»¯
+    Timer1_Init(1000);//ï¿½ï¿½Ê±ï¿½ï¿½1ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef Timer2_EN
 #if Timer2_EN
-    //Timer2_Init(1000, 0); //¶¨Ê±Æ÷2³õÊ¼»¯
+    //Timer2_Init(1000, 0); //ï¿½ï¿½Ê±ï¿½ï¿½2ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef Timer3_EN
 #if Timer3_EN
-    Timer3_Init(1000, 0); //¶¨Ê±Æ÷3³õÊ¼»¯
+    Timer3_Init(1000, 0); //ï¿½ï¿½Ê±ï¿½ï¿½3ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt0_EN
 #if ExtInt0_EN
-    ExtInt0_Init(2, 0x40); //Íâ²¿ÖÐ¶Ï0³õÊ¼»¯
+    ExtInt0_Init(2, 0x40); //ï¿½â²¿ï¿½Ð¶ï¿½0ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt1_EN
 #if ExtInt1_EN
-    ExtInt1_Init(0);//Íâ²¿ÖÐ¶Ï1³õÊ¼»¯
+    ExtInt1_Init(0);//ï¿½â²¿ï¿½Ð¶ï¿½1ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt2_EN
 #if ExtInt2_EN
-    ExtInt2_Init(0);//Íâ²¿ÖÐ¶Ï2³õÊ¼»¯
+    ExtInt2_Init(0);//ï¿½â²¿ï¿½Ð¶ï¿½2ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt3_EN
 #if ExtInt3_EN
-    ExtInt3_Init(0);//Íâ²¿ÖÐ¶Ï3³õÊ¼»¯
+    ExtInt3_Init(0);//ï¿½â²¿ï¿½Ð¶ï¿½3ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt4_EN
 #if ExtInt4_EN
-    ExtInt4_Init(0, 0x000000); //0xFFFFFF//Íâ²¿ÖÐ¶Ï4³õÊ¼»¯
+    ExtInt4_Init(0, 0x000000); //0xFFFFFF//ï¿½â²¿ï¿½Ð¶ï¿½4ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef VolDet_EN
 #if	VolDet_EN
-    LVDT_Init();//ÉýÑ¹/½µÑ¹¼ì²â³õÊ¼»¯
+    LVDT_Init();//ï¿½ï¿½Ñ¹/ï¿½ï¿½Ñ¹ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef LED_SWITCH_EN
 #if	LED_SWITCH_EN
 #if (LED_SER_ARR_EN == 1)
-    LED_SER_Init();//LED´®ÐÐµãÕóÉ¨Ãè³õÊ¼»¯
+    LED_SER_Init();//LEDï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½É¨ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
 #else
-    LED_ARR_Init();//LEDÐÐÁÐµãÕóÉ¨Ãè³õÊ¼»¯
+    LED_ARR_Init();//LEDï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½É¨ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 #endif
 
 #ifdef PWM0_EN
 #if PWM0_EN
-    PWM0_Set(0, 4000, 0, PWM0_PORT); //PWM0³õÊ¼»¯
+    PWM0_Set(0, 4000, 0, PWM0_PORT); //PWM0ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef PWM1_EN
 #if PWM1_EN
-    PWM1_Set(0, 4000, 0, PWM1_PORT); //PWM1³õÊ¼»¯
+    PWM1_Set(0, 4000, 0, PWM1_PORT); //PWM1ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef PWM2_EN
 #if PWM2_EN
-    PWM2_Set(1, 4000, 1500); //PWM2³õÊ¼»¯
+    PWM2_Set(1, 4000, 1500); //PWM2ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 
 #ifdef PWM3_EN
 #if PWM3_EN
-    PWM3_Set(1, 4000, 1500); //PWM3³õÊ¼»¯
+    PWM3_Set(1, 4000, 1500); //PWM3ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef LCD_EN
 #if	LCD_EN
-    LCD_Init();//LCD³õÊ¼»¯
+    LCD_Init();//LCDï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef EEPROM_EN
 #if (EEPROM_EN == 1)
-    Eeprom_Init();//EEP³õÊ¼»¯
+    Eeprom_Init();//EEPï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef SPI_EN
 #if (SPI_EN == 1)
-    SPI_Init();//SPI³õÊ¼»¯
+    SPI_Init();//SPIï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
@@ -598,151 +598,151 @@ void Function_Init(void)
 
 #ifdef UART0_EN
 #if(UART0_EN == 1)
-    UART0_Init();//UART0_³õÊ¼»¯
+    UART0_Init();//UART0_ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef UART1_EN
 #if(UART1_EN == 1)
-    UART1_Init();//UART1_³õÊ¼»¯
+    UART1_Init();//UART1_ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef UART2_EN
 #if(UART2_EN == 1)
-    UART2_Init();//UART2_³õÊ¼»¯
+    UART2_Init();//UART2_ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ADC_IS_OPEN
 #if ADC_IS_OPEN
-    ADC_Init();//ADC³õÊ¼»¯
+    ADC_Init();//ADCï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef IDLE_MODE
 #if IDLE_MODE
-    Idle_Wake_Up_Init(3000, 7); //ÐèÒªÉèÖÃdle_IO_Init()¼°Idle_IORecovrey()º¯Êý£¬ÅäºÏtimer0½øÐÐ¶¨Ê±Ê¹ÓÃ¡£
+    Idle_Wake_Up_Init(3000, 7); //ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½dle_IO_Init()ï¿½ï¿½Idle_IORecovrey()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½timer0ï¿½ï¿½ï¿½Ð¶ï¿½Ê±Ê¹ï¿½Ã¡ï¿½
 #endif
 #endif
 
 #ifdef PWM0_EN
 #if PWM0_EN
-    PWM0_Set(0, 4000, 0, PWM0_PORT); //PWM0³õÊ¼»¯
+    PWM0_Set(0, 4000, 0, PWM0_PORT); //PWM0ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef PWM1_EN
 #if PWM1_EN
-    PWM1_Set(0, 4000, 0, PWM1_PORT); //PWM1³õÊ¼»¯
+    PWM1_Set(0, 4000, 0, PWM1_PORT); //PWM1ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef PWM2_EN
 #if PWM2_EN
-    PWM2_Set(0, 4000, 0); //PWM2³õÊ¼»¯
+    PWM2_Set(0, 4000, 0); //PWM2ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 
 #ifdef PWM3_EN
 #if PWM3_EN
-    PWM3_Set(1, 10000, 1500); //PWM3³õÊ¼»¯
+    PWM3_Set(1, 10000, 1500); //PWM3ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef Timer0_EN
 #if Timer0_EN
-    Timer0_Init(999);//¶¨Ê±Æ÷0³õÊ¼»¯
+    Timer0_Init(999);//ï¿½ï¿½Ê±ï¿½ï¿½0ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef Timer1_EN
 #if ((Timer1_EN == 1))
-    Timer1_Init(65535);//¶¨Ê±Æ÷1³õÊ¼»¯
+    Timer1_Init(65535);//ï¿½ï¿½Ê±ï¿½ï¿½1ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef Timer2_EN
 #if Timer2_EN
-    //Timer2_Init(1000, 0); //¶¨Ê±Æ÷2³õÊ¼»¯
+    //Timer2_Init(1500, 0); //ï¿½ï¿½Ê±ï¿½ï¿½2ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef Timer3_EN
 #if Timer3_EN
-    Timer3_Init(1000, 0); //¶¨Ê±Æ÷3³õÊ¼»¯
+    Timer3_Init(1000, 0); //ï¿½ï¿½Ê±ï¿½ï¿½3ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt0_EN
 #if ExtInt0_EN
-    ExtInt0_Init(2, 0x80); //Íâ²¿ÖÐ¶Ï0³õÊ¼»¯
+    ExtInt0_Init(2, 0x80); //ï¿½â²¿ï¿½Ð¶ï¿½0ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt1_EN
 #if ExtInt1_EN
-    ExtInt1_Init(0);//Íâ²¿ÖÐ¶Ï1³õÊ¼»¯
+    ExtInt1_Init(0);//ï¿½â²¿ï¿½Ð¶ï¿½1ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt2_EN
 #if ExtInt2_EN
-    ExtInt2_Init(0);//Íâ²¿ÖÐ¶Ï2³õÊ¼»¯
+    ExtInt2_Init(0);//ï¿½â²¿ï¿½Ð¶ï¿½2ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt3_EN
 #if ExtInt3_EN
-    ExtInt3_Init(0);//Íâ²¿ÖÐ¶Ï3³õÊ¼»¯
+    ExtInt3_Init(0);//ï¿½â²¿ï¿½Ð¶ï¿½3ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef ExtInt4_EN
 #if ExtInt4_EN
-    ExtInt4_Init(0, 0x000200); //0xFFFFFF//Íâ²¿ÖÐ¶Ï4³õÊ¼»¯
+    ExtInt4_Init(0, 0x000200); //0xFFFFFF//ï¿½â²¿ï¿½Ð¶ï¿½4ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef IICS_EN
 #if ((IICS_EN == 1) && (TRACEMODE == FALSE))
-    IIC_Slave_Init(0XC1, 1); //IIC´Ó»ú³õÊ¼»¯,0-ÎªÑ¡ÔñPC4/5Îª´®¿Ú£¬1Ñ¡ÔñPE4/5Îª´®¿Ú
+    IIC_Slave_Init(0XC1, 1); //IICï¿½Ó»ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½,0-ÎªÑ¡ï¿½ï¿½PC4/5Îªï¿½ï¿½ï¿½Ú£ï¿½1Ñ¡ï¿½ï¿½PE4/5Îªï¿½ï¿½ï¿½ï¿½
 #endif
 #endif
 
 
 #ifdef VolDet_EN
 #if	VolDet_EN
-    LVDT_Init();//ÉýÑ¹/½µÑ¹¼ì²â³õÊ¼»¯
+    LVDT_Init();//ï¿½ï¿½Ñ¹/ï¿½ï¿½Ñ¹ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef LED_SWITCH_EN
 #if	LED_SWITCH_EN
 #if (LED_SER_ARR_EN == 1)
-    LED_SER_Init();//LED´®ÐÐµãÕóÉ¨Ãè³õÊ¼»¯
+    LED_SER_Init();//LEDï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½É¨ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
 #else
-    LED_ARR_Init();//LEDÐÐÁÐµãÕóÉ¨Ãè³õÊ¼»¯
+    LED_ARR_Init();//LEDï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½É¨ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 #endif
 
 #ifdef LCD_EN
 #if	LCD_EN
-    LCD_Init();//LCD³õÊ¼»¯
+    LCD_Init();//LCDï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef EEPROM_EN
 #if (EEPROM_EN == 1)
-    Eeprom_Init();//EEP³õÊ¼»¯
+    Eeprom_Init();//EEPï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
 #ifdef SPI_EN
 #if (SPI_EN == 1)
-    SPI_Init();//SPI³õÊ¼»¯
+    SPI_Init();//SPIï¿½ï¿½Ê¼ï¿½ï¿½
 #endif
 #endif
 
@@ -750,35 +750,35 @@ void Function_Init(void)
 }
 
 //-----------------------------------------------------------------//
-//º¯ÊýÃû³Æ£º void MCU_Init(void)
-//º¯Êý¹¦ÄÜ:		MUC³õÊ¼»¯
-//ÊäÈë²ÎÊý£º ÎÞ
-//·µ »Ø Öµ£º ÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ void MCU_Init(void)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:		MUCï¿½ï¿½Ê¼ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
+//ï¿½ï¿½ ï¿½ï¿½ Öµï¿½ï¿½ ï¿½ï¿½
 //-----------------------------------------------------------------//
 void MCU_Init(void)
 {
 
-    BOR_SET(0);//0Îª¿ªµôµç¸´Î»£¬1¹Øµôµç¸´Î»
+    BOR_SET(0);//0Îªï¿½ï¿½ï¿½ï¿½ï¿½ç¸´Î»ï¿½ï¿½1ï¿½Øµï¿½ï¿½ç¸´Î»
 
-    //¿´ÃÅ¹·³õÊ¼»¯
+    //ï¿½ï¿½ï¿½Å¹ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
     WDT_Init();
 
-    //ÅäÖÃºË¹¤×÷Ê±ÖÓ
+    //ï¿½ï¿½ï¿½ÃºË¹ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
     Set_Sys_Clk();
 
-    //ÅäÖÃ×Ö¶Ô±ÈÅÐ¶Ï
+    //ï¿½ï¿½ï¿½ï¿½ï¿½Ö¶Ô±ï¿½ï¿½Ð¶ï¿½
     CFG_Check();
 
-    //IO¿ÚÄ¬ÈÏÉèÖÃ
+    //IOï¿½ï¿½Ä¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     Default_Set_IO();
 
-    //IO¿Ú³õÊ¼»¯
+    //IOï¿½Ú³ï¿½Ê¼ï¿½ï¿½
     Init_IO();
 
-    //µ÷ÊÔÄ£Ê½³õÊ¼»¯
+    //ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½Ê¼ï¿½ï¿½
     Trace_Mode_Init();
 
-    //¹¦ÄÜº¯Êý³õÊ¼»¯
+    //ï¿½ï¿½ï¿½Üºï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
     Function_Init();
 
     CTK_Init();

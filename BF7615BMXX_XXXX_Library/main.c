@@ -11,7 +11,7 @@ void main(void)
 {
     //stack_test();
 
-    //MCU_Init()初始化函数
+    //MCU_Init()锟斤拷始锟斤拷锟斤拷锟斤拷
     MCU_Init();
 	
 	 //--------------------------
@@ -26,21 +26,22 @@ void main(void)
 		Stop_All_Timers();
 
     Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
+    Start_Timer(FLIP_TIMER, FLIP_TIMEOUT);
 
     enableinterrupt();
 
     while(1)
     {
-        //清看门狗。
+        //锟藉看锟脚癸拷锟斤拷
         WDT_CTRL = 7;
 
-//        if(Low_Volotage_Flag_Confirm == 0)//进入低电压中断时，定时VolDet_COUNT*(timer0定时)后确认为低电压Low_Volotage_Flag_Confirm = 1
+//        if(Low_Volotage_Flag_Confirm == 0)//锟斤拷锟斤拷偷锟窖癸拷卸锟绞憋拷锟斤拷锟绞盫olDet_COUNT*(timer0锟斤拷时)锟斤拷确锟斤拷为锟酵碉拷压Low_Volotage_Flag_Confirm = 1
 //        {
-//            //获取按键标志位
+//            //锟斤拷取锟斤拷锟斤拷锟斤拷志位
 //            BF7615BMXX_XXXX_Set_Touch_Flag();
 //        }
 
-        //建议将项目功能函数定义在Project.c中或新建c文件。
+        //锟斤拷锟介将锟斤拷目锟斤拷锟杰猴拷锟斤拷锟斤拷锟斤拷锟斤拷Project.c锟叫伙拷锟铰斤拷c锟侥硷拷锟斤拷
         Project();
     }
 }

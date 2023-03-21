@@ -1,12 +1,12 @@
 #ifndef __TOUCH_MCU_INIT_H__
 #define __TOUCH_MCU_INIT_H__
 
-/*¸÷Ä£¿é¹¦ÄÜÔ¤±àÒëÅäÖÃ*/
-#define	SYSCLK_SEL			0//ÏµÍ³Ê±ÖÓÑ¡Ôñ0-12MHz,1-8MHZ,2-4MHz,3-1MHz
+/*ï¿½ï¿½Ä£ï¿½é¹¦ï¿½ï¿½Ô¤ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½*/
+#define	SYSCLK_SEL			3//ÏµÍ³Ê±ï¿½ï¿½Ñ¡ï¿½ï¿½0-12MHz,1-8MHZ,2-4MHz,3-1MHz
 
-#define DELAY_MS_EN 		0//msÑÓÊ±º¯Êý£¬			 			1:Ê¹ÄÜ±àÒë£¬0:²»Ê¹ÄÜ±àÒë
-#define DELAY_US_EN 		0//usÑÓÊ±º¯Êý£¬			 			1:Ê¹ÄÜ±àÒë£¬0:²»Ê¹ÄÜ±àÒë
-#define POW_UP_DELAY 		0//ÉÏµçÑÓÊ±¿ª¹Ø£¬		 			1:Ê¹ÄÜ±àÒë£¬0:²»Ê¹ÄÜ±àÒë
+#define DELAY_MS_EN 		0//msï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½			 			1:Ê¹ï¿½Ü±ï¿½ï¿½ë£¬0:ï¿½ï¿½Ê¹ï¿½Ü±ï¿½ï¿½ï¿½
+#define DELAY_US_EN 		0//usï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½			 			1:Ê¹ï¿½Ü±ï¿½ï¿½ë£¬0:ï¿½ï¿½Ê¹ï¿½Ü±ï¿½ï¿½ï¿½
+#define POW_UP_DELAY 		0//ï¿½Ïµï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½Ø£ï¿½		 			1:Ê¹ï¿½Ü±ï¿½ï¿½ë£¬0:ï¿½ï¿½Ê¹ï¿½Ü±ï¿½ï¿½ï¿½
 
 
 #if   (SYSCLK_SEL == 0)//SYS-12Mhz
@@ -22,35 +22,35 @@
 #define SYS_CLK 7
 #define SYS_CLK_FRE 1
 #else
-#define SYS_CLK  		0//SYS-ÆäËüMhz
+#define SYS_CLK  		0//SYS-ï¿½ï¿½ï¿½ï¿½Mhz
 #define SYS_CLK_FRE 16
 #endif
 
-//½¨Òé²Ù×÷¶þ¼¶×ÜÏß¼Ä´æÆ÷Ç°£¬¹ØEA£¬µÈ¶þ¼¶×ÜÏß²Ù×÷Íê³ÉÔÙ¿ªEA£¬·ÀÖ¹²Ù×÷¹ý³ÌÖÐ¶þ¼¶×ÜÏßµÄµØÖ·»òÊý¾Ý±»ÖÐ¶Ï,
-//Èç¹ûÖÐ¶ÏÖÐ²Ù×÷¶þ¼¶×ÜÏß¼Ä´æÆ÷Ê±£¬½¨ÒéÏÈ¶ÁÈ¡¶þ¼¶×ÜÏß¼Ä´æÆ÷µØÖ·£¬±£´æÔÚÁÙÊ±±äÁ¿ÖÐ£¬²Ù×÷¼¶×ÜÏßÍê³Éºó,
-//ÔÙ½«¶þ¼¶×ÜÏß¼Ä´æÆ÷µØÖ·´ÓÁÙÊ±±äÁ¿ÖÐ»¹Ô­¡£
-#define Write_REG(reg_addr,reg_data) {REG_ADDR = reg_addr;REG_DATA =  reg_data;}//Ð´¶þ¼¶×ÜÏß¼Ä´æÆ÷
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ä´ï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½EAï¿½ï¿½ï¿½È¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¿ï¿½EAï¿½ï¿½ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ßµÄµï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½Ý±ï¿½ï¿½Ð¶ï¿½,
+//ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½Ð²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ä´ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¶ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Éºï¿½,
+//ï¿½Ù½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ð»ï¿½Ô­ï¿½ï¿½
+#define Write_REG(reg_addr,reg_data) {REG_ADDR = reg_addr;REG_DATA =  reg_data;}//Ð´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼Ä´ï¿½ï¿½ï¿½
 #define REG_SET(reg_addr,reg_data) 	 {REG_ADDR = reg_addr;REG_DATA |= reg_data;}//Ð´1
-#define REG_CLR(reg_addr,reg_data) 	 {REG_ADDR = reg_addr;REG_DATA &= reg_data;}//Çå0
-#define Read_REG(reg_addr,reg_data)  {REG_ADDR = reg_addr;reg_data =  REG_DATA;}//¶Á
+#define REG_CLR(reg_addr,reg_data) 	 {REG_ADDR = reg_addr;REG_DATA &= reg_data;}//ï¿½ï¿½0
+#define Read_REG(reg_addr,reg_data)  {REG_ADDR = reg_addr;reg_data =  REG_DATA;}//ï¿½ï¿½
 
 #define SYS_CLK_SET(x)	{SYS_CLK_CFG &= ~(0x0E);SYS_CLK_CFG |= (0x0E&(x<<1));}//(0--12Mhz,1--08Mhz,2--04Mhz,3--01Mhz)
-#define SYS_CLK_ON_OFF(x) {SYS_CLK_CFG &= ~(0x01);SYS_CLK_CFG |= (0x01&(x<<0));}//0Îª¿ªÏµÍ³Ê±ÖÓ£¬1Îª¹ØÏµÍ³Ê±ÖÓ 
-#define BOR_SET(x) {REG_ADDR = 0x2D;REG_DATA &= ~(0x20);REG_DATA |= (0x20&(x<<5));}//0Îª¿ªµôµç¸´Î»£¬1¹Øµôµç¸´Î»
-#define SYS_WAIT_MODE_SET(x) {SYS_CLK_CFG &= ~(0x10);SYS_CLK_CFG |= (0x10&(x<<4));}//0ÎªÍË³öWAITÄ£Ê½£¬1Îª½øÈëWAITÄ£Ê½
-#define PLL_WAKE_TIME_SET(x) {REG_ADDR = 0x30;REG_DATA &= ~(0x07);REG_DATA |= (0x07&(x<<0));}//»½ÐÑPPLÊ±¼äÉèÖÃ0-7-(0.2ms~1ms)
+#define SYS_CLK_ON_OFF(x) {SYS_CLK_CFG &= ~(0x01);SYS_CLK_CFG |= (0x01&(x<<0));}//0Îªï¿½ï¿½ÏµÍ³Ê±ï¿½Ó£ï¿½1Îªï¿½ï¿½ÏµÍ³Ê±ï¿½ï¿½ 
+#define BOR_SET(x) {REG_ADDR = 0x2D;REG_DATA &= ~(0x20);REG_DATA |= (0x20&(x<<5));}//0Îªï¿½ï¿½ï¿½ï¿½ï¿½ç¸´Î»ï¿½ï¿½1ï¿½Øµï¿½ï¿½ç¸´Î»
+#define SYS_WAIT_MODE_SET(x) {SYS_CLK_CFG &= ~(0x10);SYS_CLK_CFG |= (0x10&(x<<4));}//0Îªï¿½Ë³ï¿½WAITÄ£Ê½ï¿½ï¿½1Îªï¿½ï¿½ï¿½ï¿½WAITÄ£Ê½
+#define PLL_WAKE_TIME_SET(x) {REG_ADDR = 0x30;REG_DATA &= ~(0x07);REG_DATA |= (0x07&(x<<0));}//ï¿½ï¿½ï¿½ï¿½PPLÊ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½0-7-(0.2ms~1ms)
 
-#define WDT_TIMER(x) WDT_CTRL = x	 //ÉèÖÃWDTÒç³öÊ±¼ä(0~15--18ms~2.304S)7--2.304S
-#define WDT_ON_OFF(x) WDT_EN = x	//½öµÈÓÚ0x55Ê±¹Ø±Õ¿´ÃÅ¹·
-#define WDT_IE_SET   IEN1 |= 0x80 	//¿ªWDTÖÐ¶ÏÊ¹ÄÜ
-#define WDT_IE_CLR   IEN1 &= ~0x80 	//¹ØWDTÖÐ¶ÏÊ¹ÄÜ
-#define WDT_IP_SET   IPL1 |= 0x80 	//ÉèÖÃWDTÖÐ¶ÏÓÅ¼¶Îª¸ß
-#define WDT_IP_CLR   IPL1 &= ~0x80 	//ÉèÖÃWDTÖÐ¶ÏÓÅ¼¶ÎªµÍ
-#define WDT_INT_FLAG_CLR IRCON1 &= ~0x80;INT_PE_STAT = ~0x10 // Çå³ýWDTÖÐ¶Ï±êÖ¾Î»
+#define WDT_TIMER(x) WDT_CTRL = x	 //ï¿½ï¿½ï¿½ï¿½WDTï¿½ï¿½ï¿½Ê±ï¿½ï¿½(0~15--18ms~2.304S)7--2.304S
+#define WDT_ON_OFF(x) WDT_EN = x	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½0x55Ê±ï¿½Ø±Õ¿ï¿½ï¿½Å¹ï¿½
+#define WDT_IE_SET   IEN1 |= 0x80 	//ï¿½ï¿½WDTï¿½Ð¶ï¿½Ê¹ï¿½ï¿½
+#define WDT_IE_CLR   IEN1 &= ~0x80 	//ï¿½ï¿½WDTï¿½Ð¶ï¿½Ê¹ï¿½ï¿½
+#define WDT_IP_SET   IPL1 |= 0x80 	//ï¿½ï¿½ï¿½ï¿½WDTï¿½Ð¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define WDT_IP_CLR   IPL1 &= ~0x80 	//ï¿½ï¿½ï¿½ï¿½WDTï¿½Ð¶ï¿½ï¿½Å¼ï¿½Îªï¿½ï¿½
+#define WDT_INT_FLAG_CLR IRCON1 &= ~0x80;INT_PE_STAT = ~0x10 // ï¿½ï¿½ï¿½WDTï¿½Ð¶Ï±ï¿½Ö¾Î»
 
 #define PUSH_REG_ADDR_SFR() {addr_bak = REG_ADDR;}
 #define POP_REG_ADDR_SFR()  {REG_ADDR = addr_bak;}
-//Èç¹ûÖÐ¶ÏÖÐÓÐ²Ù×÷¶þ¼¶×ÜÏß£¬ÐèÒªÏÖ³¡±¸·ÝREG_ADDRµØÖ·¼Ä´æÆ÷
+//ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½Ð²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß£ï¿½ï¿½ï¿½Òªï¿½Ö³ï¿½ï¿½ï¿½ï¿½ï¿½REG_ADDRï¿½ï¿½Ö·ï¿½Ä´ï¿½ï¿½ï¿½
 
 extern void Set_Sys_Clk(void);
 

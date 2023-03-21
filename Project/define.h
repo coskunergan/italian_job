@@ -7,7 +7,8 @@
 #define _SEC(x)  ((uint16_t)x*10)
 #define _MIN(x)  (_SEC(x)*60)
 
-#define RELAY_TIMEOUT  _MSEC(500)
+#define RELAY_TIMEOUT  _MSEC(1000)
+#define FLIP_TIMEOUT  _MSEC(500)
 
 
 #define disableinterrupt()   EA=0

@@ -30,12 +30,12 @@ void SysTick(void)
 /****************************************************************************/
 
 /****************************************************************/
-//º¯ÊýÃû£ºvoid Project(void)
-//¹¦  ÄÜ£ºÏîÄ¿ÏîÄ¿¹¦ÄÜº¯Êý
-//²Î  Êý£ºÎÞ
-//·µ»ØÖµ£ºÎÞ
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½void Project(void)
+//ï¿½ï¿½  ï¿½Ü£ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½Ä¿ï¿½ï¿½ï¿½Üºï¿½ï¿½ï¿½
+//ï¿½ï¿½  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½
 /****************************************************************/
-void Project(void)//·¶Àý
+void Project(void)//ï¿½ï¿½ï¿½ï¿½
 {
     Procces_Scheduled_Timer();
 }
@@ -46,111 +46,54 @@ void Project(void)//·¶Àý
 /****************************************************************************/
 void Event_Scheduled_Timer(Timers_t timer_id)
 {
-    uint8_t temp;
-
+    static uint8_t flip = 0;
+    static uint8_t buzzer_count = 0;
+    static uint8_t temp;
     switch(timer_id)
     {
         case RELAY_TIMER:
             Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
-            //---------------------
-//      temp = (Instant_DutyCycle / Counter_PWM);
-//
-//      Instant_DutyCycle = 0;
-//      Counter_PWM = 0;
-
-
             temp = (timer_avr / timer_cnt);
-//        UART2_Send_Byte(temp);
-
             timer_avr = 0;
             timer_cnt = 0;
-//        Control.Value = 0; //Bu satir çalismadi bakilacak. Bitleri sifirlamiyor.
-
-            Control.Bits.RL0 = 0;
-            Control.Bits.RL1 = 0;
-            Control.Bits.RL2 = 0;
-            Control.Bits.RL3 = 0;
-            Control.Bits.RL4 = 0;
-            Control.Bits.RL5 = 0;
-
-            //250 ile 275 aras? seviye 1
-            //280 ile 290 aras? seviye 2
-            //340 ile 350 aras? seviye 3
-            //420 ile 430 aras? seviye 4
-            //490 ile 510 aras? seviye 5
-            if(temp > 14 && temp <= 24)
-            {
-                Control.Bits.RL0 = 1;
-            }
-            else if(temp > 24 && temp <= 34)
-            {
-                Control.Bits.RL0 = 1;
-                Control.Bits.RL1 = 1;
-            }
-            else if(temp > 34 && temp <= 44)
-            {
-                Control.Bits.RL2 = 1;
-            }
-            else if(temp > 44 && temp <= 54)
-            {
-                Control.Bits.RL3 = 1;
-            }
-            else if(temp > 54 && temp <= 64)
-            {
-                Control.Bits.RL4 = 1;
-            }
-            else if(temp > 64 && (temp != 100))
-            {
-                Control.Bits.RL5 = 1;
-            }
-            //--------------------
-            if(Control.Bits.RL0)
-            {
-                RELAY_0_H;
-            }
-            else
-            {
-                RELAY_0_L;
-            }
-            if(Control.Bits.RL1)
-            {
-                RELAY_1_H;
-            }
-            else
-            {
-                RELAY_1_L;
-            }
-            if(Control.Bits.RL2)
-            {
-                RELAY_2_H;
-            }
-            else
-            {
-                RELAY_2_L;
-            }
-            if(Control.Bits.RL3)
-            {
-                RELAY_3_H;
-            }
-            else
+            if(temp > 10 && temp <= 40)
             {
                 RELAY_3_L;
+                RELAY_4_H;// ERROR
+                if(++buzzer_count < 5)
+                {
+                    RELAY_5_H;
+                }
+                else
+                {
+                    RELAY_5_L;
+                }
             }
-            if(Control.Bits.RL4)
-            {
-                RELAY_4_H;
-            }
-            else
+            else if(temp == 100)
             {
                 RELAY_4_L;
-            }
-            if(Control.Bits.RL5)
-            {
-                RELAY_5_H;
-            }
-            else
-            {
                 RELAY_5_L;
+                RELAY_3_H; // SUCCES
+                buzzer_count = 0;
+            }
+            break;
+        case FLIP_TIMER:
+            Start_Timer(FLIP_TIMER, FLIP_TIMEOUT);
+            if(temp > 40 && temp < 60)
+            {
+                buzzer_count = 0;
+                if(flip) // BUSY
+                {
+                    flip = 0;
+                    RELAY_4_L;
+                    RELAY_3_H;
+                }
+                else
+                {
+                    flip = 1;
+                    RELAY_3_L;
+                    RELAY_4_H;
+                }
             }
             break;
         default:

@@ -7,6 +7,7 @@
 typedef enum
 {
     RELAY_TIMER = 0,
+    FLIP_TIMER,
     NUMBER_OF_TIMER
 } Timers_t;
 
