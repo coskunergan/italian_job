@@ -44,57 +44,90 @@ void Project(void)//����
 /****************************************************************************/
 /****************************************************************************/
 /****************************************************************************/
+typedef enum
+{
+    STATE_OFF = 0,
+    STATE_SUCCES,
+    STATE_ERROR,
+    STATE_BUSY
+} Status_t;
+
 void Event_Scheduled_Timer(Timers_t timer_id)
 {
     static uint8_t flip = 0;
     static uint8_t buzzer_count = 0;
+    static uint8_t buzzer_flag = 0;
     static uint8_t temp;
+    static Status_t state = STATE_OFF;
+
     switch(timer_id)
     {
         case RELAY_TIMER:
             Start_Timer(RELAY_TIMER, RELAY_TIMEOUT);
             temp = (timer_avr / timer_cnt);
-            timer_avr = 0;
-            timer_cnt = 0;
-            if(temp > 10 && temp <= 40)
+            if(temp > 10 && temp <= 40 && timer_cnt > 3)
             {
-                RELAY_3_L;
-                RELAY_4_H;// ERROR
-                if(++buzzer_count < 5)
-                {
-                    RELAY_5_H;
-                }
-                else
-                {
-                    RELAY_5_L;
-                }
+                state = STATE_ERROR;
             }
             else if(temp == 100)
             {
-                RELAY_4_L;
-                RELAY_5_L;
-                RELAY_3_H; // SUCCES
-                buzzer_count = 0;
+                state = STATE_SUCCES;
             }
+            else if(temp > 40 && temp < 60)
+            {
+                state = STATE_BUSY;
+            }
+            timer_avr = 0;
+            timer_cnt = 0;            
             break;
         case FLIP_TIMER:
             Start_Timer(FLIP_TIMER, FLIP_TIMEOUT);
-            if(temp > 40 && temp < 60)
+            switch(state)
             {
-                buzzer_count = 0;
-                if(flip) // BUSY
-                {
-                    flip = 0;
+                case STATE_OFF:
+                    RELAY_3_H;
+                    RELAY_4_H;
+                    RELAY_5_L;
+                    break;
+                case STATE_SUCCES:
+                    RELAY_5_L;
                     RELAY_4_L;
                     RELAY_3_H;
-                }
-                else
-                {
-                    flip = 1;
+                    buzzer_flag = 0;
+                    break;
+                case STATE_ERROR:
                     RELAY_3_L;
                     RELAY_4_H;
-                }
-                RELAY_5_L;
+                    if(!buzzer_flag)
+                    {
+                        buzzer_flag = 1;
+                        buzzer_count = 3;
+                    }
+                    if(buzzer_count)
+                    {
+                        buzzer_count--;
+                        RELAY_5_H;
+                    }
+                    else
+                    {
+                        RELAY_5_L;
+                    }
+                    break;
+                case STATE_BUSY:
+                    RELAY_5_L;
+                    buzzer_flag = 0;
+                    if(flip) // BUSY
+                    {
+                        flip = 0;
+                        RELAY_4_L;
+                        RELAY_3_H;
+                    }
+                    else
+                    {
+                        flip = 1;
+                        RELAY_3_L;
+                        RELAY_4_H;
+                    }
             }
             break;
         default:
