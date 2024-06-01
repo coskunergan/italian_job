@@ -4,7 +4,7 @@
 #define	ExtInt0_EN			0	//外部中断0使能配置		 			1:使能编译，0:不使能编译
 #define	ExtInt1_EN			0	//外部中断1使能配置		 			1:使能编译，0:不使能编译
 #define	ExtInt2_EN			0	//外部中断2使能配置		 			1:使能编译，0:不使能编译
-#define	ExtInt3_EN			1	//外部中断3使能配置		 			1:使能编译，0:不使能编译
+#define	ExtInt3_EN			0	//外部中断3使能配置		 			1:使能编译，0:不使能编译
 #define	ExtInt4_EN			0	//外部中断4使能配置		 			1:使能编译，0:不使能编译
 
 #define INT0_00_FUN_SET(x) {TRISH |= 0x01;DATAH |= 0x01;{REG_ADDR = 0x35;REG_DATA &= ~(0x01);REG_DATA |= (0x01&(x<<0));}}//0选择为IO口功能，1选择为INT中断功能 

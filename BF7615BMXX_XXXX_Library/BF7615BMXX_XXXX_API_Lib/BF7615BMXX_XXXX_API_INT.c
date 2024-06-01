@@ -228,28 +228,6 @@ void Ext3_ISR() interrupt 21
     PUSH_REG_ADDR_SFR();
     INT3_INT_FLAG_CLR;//���INT2�жϱ�־
     POP_REG_ADDR_SFR();
-
-    if(timer_backup == 0)
-    {
-        if(GET_PB3)
-        {
-            TL1 = TH1 = 0;
-        }
-        else
-        {
-            timer_backup = timer_capture;
-        }
-    }
-    else
-    {
-        if(GET_PB3)
-        {
-            timer_avr += ((uint32_t)(timer_backup) * 100) / timer_capture;
-            timer_cnt++;
-            TL1 = TH1 = 0;
-            timer_backup = 0;
-        }
-    }
 		
 }
 #endif

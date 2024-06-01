@@ -2,7 +2,7 @@
 #define __BF7615BMXX_XXXX_API_TIMER_H__
 
 #define	Timer0_EN				1	//Timer0ʹ�����ã�		 			1:ʹ�ܱ��룬0:��ʹ�ܱ���
-#define	Timer1_EN				1	//Timer1ʹ�����ã�		 			1:ʹ�ܱ��룬0:��ʹ�ܱ���
+#define	Timer1_EN				0	//Timer1ʹ�����ã�		 			1:ʹ�ܱ��룬0:��ʹ�ܱ���
 #define	Timer2_EN				0	//Timer2ʹ�����ã�		 			1:ʹ�ܱ��룬0:��ʹ�ܱ���
 #define	Timer3_EN				0	//Timer3ʹ�����ã�		 			1:ʹ�ܱ��룬0:��ʹ�ܱ���
 

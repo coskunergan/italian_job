@@ -2,7 +2,7 @@
 #define __BF7615BMXX_XXXX_API_LVDT_H__
 
 
-#define	VolDet_EN								0//降压检测使能配置	 				1:使能编译，0:不使能编译
+#define	VolDet_EN								1//降压检测使能配置	 				1:使能编译，0:不使能编译
 #define	VolDet_COUNT						4	//降压检测计时VolDet_COUNT*time0定时//根据实际调试设置防抖次数
 
 #define LVDT_IE_SET IEN2 |= 0x02												//开LVDT中断使能

@@ -22,27 +22,11 @@
 
 ////#include  "vtc_procces.h"
 
-typedef union
-{
-    uint8_t Value;
-    struct
-    {
-        unsigned RL0        : 1;
-        unsigned RL1        : 1;
-        unsigned RL2        : 1;
-        unsigned RL3    : 1;
-        unsigned RL4        : 1;
-        unsigned RL5    : 1;
-    } Bits;
-} Control_t;
-
 
 void SysTick(void);
 void Timer_Value_ISR(void);
 void Project_Init(void);
 void Project(void);
 
-extern volatile uint32_t timer_avr;
-extern volatile uint16_t timer_cnt;
 
 #endif

@@ -35,7 +35,7 @@ typedef unsigned char BYTE;
 #define TRACEMODE  FALSE
 
 #define CH_MAX 				22//1~44：配置最大按键扫描数
-#define SNS_NUM 	 		0//SNS_NUM<=CH_MAX//1~44：配置最大按键扫描数
+#define SNS_NUM 	 		1//SNS_NUM<=CH_MAX//1~44：配置最大按键扫描数
 #define CTK_RESO			4//0~7 CTK电容扫描分辨率，计数器位数：(CFG_CTK_RESOLUTION+9)位。
 #define CTK_DS				1//检测速度0:24MHz,1:12MHz,2:6MHz,3:4MHz
 #define CTK_PRS				62
@@ -121,7 +121,7 @@ typedef unsigned char BYTE;
 
 /***通道开启： SCAN_XX:0~11,16~47,SCAN_00~SCAN_SNS_NUM有效，SCAN_00不能为255***/
 
-#define SCAN_00 29
+#define SCAN_00 43
 #define SCAN_01 28
 #define SCAN_02 27
 #define SCAN_03 26
@@ -224,7 +224,7 @@ typedef unsigned char BYTE;
 #define FTH40 400
 #define FTH41 400
 #define FTH42 400
-#define FTH43 400
+#define FTH43 200
 #define FTH44 400
 #define FTH45 400
 #define FTH46 400
@@ -237,7 +237,7 @@ typedef unsigned char BYTE;
 
 #define TK_LEFT_COUNT 			2						//手指离开判断次数；
 
-#define	LONG_KEY_COUNT  		30000				//定时器0开启1ms定时，长按键清除判断次数,1000为1S,0为取消长按键判断功能
+#define	LONG_KEY_COUNT  		10000				//定时器0开启1ms定时，长按键清除判断次数,1000为1S,0为取消长按键判断功能
 
 #define TK_EOT 							0						//超过eot*fht消顶,0时取消消顶
 

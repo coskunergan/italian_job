@@ -311,16 +311,6 @@ void Timer1_ISR() interrupt 3
     TL1 = TL1_Reload;
 
     POP_REG_ADDR_SFR();
-
-    if(GET_PB3)
-    {
-        timer_avr = 100;
-    }
-    else
-    {
-        timer_avr = 0;
-    }
-    timer_cnt = 1;
 }
 #endif
 
